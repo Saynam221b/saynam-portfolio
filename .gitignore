@@ -27,3 +27,4 @@ yarn-error.log*
 .impeccable/mocks/
 .impeccable/review/
 .impeccable/decision/
+.impeccable/critique/

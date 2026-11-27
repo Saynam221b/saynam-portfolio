@@ -14,6 +14,9 @@ colors:
   line-d: "#7a3f9d"
   bullet-text: "#ffffff"
   fixed-ink: "#161616"
+  board: "#161616"
+  board-ink: "#ffffff"
+  night-board-edge: "#2b3139"
   night-paper: "#0f1318"
   night-panel: "#171c22"
   night-ink: "#f1f2f4"
@@ -66,6 +69,17 @@ typography:
     fontSize: "1.0625rem"
     fontWeight: 400
     lineHeight: 1.55
+  figure:
+    fontFamily: "Overpass Variable, Overpass, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontSize: "2.5rem"
+    fontWeight: 900
+    lineHeight: 1
+    letterSpacing: "-0.03em"
+  board:
+    fontFamily: "Overpass Variable, Overpass, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontSize: "1.06rem"
+    fontWeight: 800
+    lineHeight: 1
   label:
     fontFamily: "Overpass Variable, Overpass, system-ui, -apple-system, Segoe UI, sans-serif"
     fontSize: "0.95rem"
@@ -86,6 +100,7 @@ typography:
     fontSize: "15px"
     fontWeight: 400
 rounded:
+  flap: "2px"
   label: "4px"
   focus: "6px"
   board: "10px"
@@ -170,6 +185,28 @@ components:
     backgroundColor: "{colors.paper}"
     textColor: "{colors.ink}"
     height: "3.75rem"
+  departure-board:
+    backgroundColor: "{colors.board}"
+    textColor: "{colors.board-ink}"
+    typography: "{typography.board}"
+    rounded: "{rounded.board}"
+    padding: "0.9rem 1.5rem 1rem"
+  flap-tile:
+    rounded: "{rounded.flap}"
+    width: "0.94em"
+    height: "1.42em"
+  board-button:
+    backgroundColor: "transparent"
+    textColor: "{colors.board-ink}"
+    rounded: "{rounded.pill}"
+    padding: "0.5rem 1rem 0.4rem"
+    height: "2.5rem"
+  figure-line:
+    textColor: "{colors.ink}"
+    typography: "{typography.figure}"
+  phone-bar:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.ink}"
 ---
 
 # Design System: Saynam Sharma, Data Engineer
@@ -190,7 +227,8 @@ The world refuses two things by construction: the developer-portfolio split hero
 - Tracks run at 0, 45 and 90 degrees only, on a 1200 x 500 coordinate grid.
 - Station grammar: tick for a stop, bar for a line end, black-ringed white circle for an interchange.
 - Flat paper and ink; no shadows anywhere.
-- Motion: the tracks draw themselves in once, in line order, on load; then the network runs: train cars loop along each line and stations flash as they pass.
+- A split-flap departure board under the map: one row per line with its terminus, its confirmed numbers flipping in turn, a live countdown, and a Rerun that sends an express down the line and lands "no duplicates".
+- Motion: the tracks draw themselves in once, in line order, on load; then the network runs: train cars loop along each line, stations flash as they pass, and the board flips. A Pause on the board stops all of it.
 - Day map and night map, following the system setting with a manual toggle.
 
 ## Colors
@@ -216,10 +254,13 @@ Each line colour has exactly one job. Day and night values are paired tokens.
 - **Bullet Letter** (`bullet-text` / `night-bullet-text`): the letter on a line bullet. White on the day map, night paper on the night map, so bullets read as cut-outs in both.
 - **Fixed Ink** (`fixed-ink`): the literal near-black that sits on amber in both maps (the M bullet letter and selected text), because amber never takes a light letter.
 
-### Named Rules
-**The One Line, One Job Rule.** A line colour stands for one body of work, everywhere it appears: on the map, in its bullet, in the phone strip, beside skills in the index, at the head of its work entry. Never use a line colour as decoration or for a different subject. The only interface uses are three system affordances, each fixed to one colour: focus ring in Lakehouse Blue, selection in Migration Amber, caret in Snowflake Red.
+### The board
+- **Board Black** (`board`) and **Board White** (`board-ink`): the departure board is a physical object, a black board with white flaps by day and by night. Its tiles are Board White mixed 11% into Board Black, its rules 16%, its footer text 72% (well over 4.5:1). On the night map it gets a 1px `night-board-edge` so it doesn't sink into the night paper. Bullets on the board keep their line colours.
 
-**The Ink Is The Interface Rule.** Buttons, the nameboard, the theme toggle, interchange rings and the selection halo are ink on paper. A control is never filled with a line colour.
+### Named Rules
+**The One Line, One Job Rule.** A line colour stands for one body of work, everywhere it appears: on the map, in its bullet, in the phone strip, beside skills in the index, at the head of its work entry and its figure line, on its board row. Never use a line colour as decoration or for a different subject. The only interface uses are three system affordances, each fixed to one colour: focus ring in Lakehouse Blue, selection in Migration Amber, caret in Snowflake Red. Two places override the focus colour so the ring can't vanish: map stations take an ink ring (blue disappeared on blue-line stations) and the board takes a Board White ring.
+
+**The Ink Is The Interface Rule.** Buttons, the nameboard, the theme toggle, interchange rings and the selection halo are ink on paper. A control is never filled with a line colour. The departure board is the one fixed object: it stays Board Black with white flaps and white outline buttons on both maps.
 
 **The Amber Takes Dark Ink Rule.** Anything set on Migration Amber uses Fixed Ink (#161616) in both day and night maps.
 
@@ -238,9 +279,11 @@ Each line colour has exactly one job. Day and night values are paired tokens.
 - **Title, nameboard** (900, 1.35rem, 1.1, -0.01em): the station name in the ink band.
 - **Lead** (600, 1.35): the role line in the hero (`clamp(1.05rem, 2vw, 1.3rem)`) and the DexFlow summary (`clamp(1.2rem, 2.2vw, 1.5rem)`, max 34ch). Hero facts and nav links also sit at 600.
 - **Body** (400, 1.0625rem, 1.55): all running text. Lines are held to 52ch in the hero intro and contact lead, 60–70ch in work and DexFlow lists.
-- **Label** (700, fluid `clamp(0.78rem, 1.05vw, 0.95rem)`, 1.2): station names on the map. Their sub-line drops to 500 weight at 0.82em in Legend Grey. Buttons are 700 at body size.
-- **Caption** (600, 0.875rem): the legend; plain `small` captions sit at 0.875rem regular in Legend Grey.
-- **Departure readout** (Caption, tabular numerals): the live "Next batch in N s" countdown in the nameboard band, updated by the traffic clock.
+- **Figure** (900, fluid `clamp(1.45rem, 3.2vw, 2.5rem)`, line-height 1, -0.03em, tabular, never wraps): the result values on each Work line (15+, 45–60%, <30 min), with a 0.95rem Legend Grey caption under each.
+- **Label** (700, fluid `clamp(0.8rem, 1.05vw, 0.95rem)`, 1.2): station names on the map. Their sub-line drops to 500 weight at `max(0.82em, 0.7rem)` in Legend Grey, so it never falls under ~11px. Buttons are 700 at body size; board buttons 700 at 0.95rem.
+- **Board** (800, uppercase, one character per tile): `clamp(0.8rem, 1.12vw, 1.06rem)` on desktop, `clamp(10.5px, 4.9vw - 7.2px, 12.5px)` up to 860px and `clamp(9.9px, 3.9vw - 2.4px, 12.5px)` up to 560px, sized so a 22-character highlight always fits its row.
+- **Caption** (600, 0.875rem): the board footer; plain `small` captions sit at 0.875rem regular in Legend Grey.
+- **Departure readout** (Caption, tabular numerals): the live "Next batch in N s" countdown in the nameboard band, updated by the traffic clock; "Paused" while paused.
 - **Bullet** (800, line-height 1, 0.75 / 1 / 1.4rem for sm / md / lg): the line letter, nudged down 0.12em because Overpass sits high in its box.
 - **Mono** (15px in the 420 x 300 figure grid): table and CTE names on the DexFlow figure, haloed in paper.
 
@@ -253,25 +296,25 @@ Each line colour has exactly one job. Day and night values are paired tokens.
 
 A single centred column, `min(1200px, 100% - 2 x gutter)`, with a fluid gutter of `clamp(1rem, 4vw, 2.5rem)`. A sticky 3.75rem header sits on 92% paper with a 10px backdrop blur and a 1px hairline beneath. Sections are separated by a 1px hairline and padded `clamp(3.5rem, 8vw, 6rem)` top and bottom; anchors scroll with a 4.5rem offset.
 
-The hero is a legend block: name, role, facts, intro and two pill actions on the left, the headshot in a column capped at 21rem on the right, aligned to the bottom. The network map spans the full column beneath it, with the station nameboard, hint and legend in an 18rem side column.
+The hero is a legend block: name, role, three facts (years, the Databricks Professional, the 45–60% Spark runtime cut), intro and two pill actions on the left, the headshot in a column capped at 21rem on the right, aligned to the bottom. The network map spans the full column beneath it, with the station nameboard and hint in an 18rem side column. The departure board spans the full column directly under the map and replaces the old legend: each row carries its line's bullet.
 
 The map is drawn in a 1200 x 500 SVG coordinate space held at that aspect ratio; station buttons are positioned as percentages of it, so labels track the drawing at any width. Labels sit above, below, left, right or below-right of their stop, chosen per station.
 
-Interior sections use asymmetric two-column grids: a 15rem sticky career strip beside the work lines; 1.1fr copy beside a 0.9fr DexFlow figure; a 1.6fr two-column skills index with dotted leaders beside a 1fr side list; and, in contact, a narrow terminus column beside the copy.
+Interior sections use asymmetric two-column grids: a 15rem sticky career strip beside the work lines (each line opens with its figure line, then its points); 1.1fr copy beside a 0.9fr DexFlow figure; a 1.6fr two-column skills index with dotted leaders beside a 1fr side list; and, in contact, a narrow terminus column beside the copy.
 
 Responsive behaviour, from wide to narrow:
-- **1100px:** the side column drops below the map; the nameboard takes the left 1.6fr and the hint and legend stack on the right.
-- **860px:** the network map and its side column are hidden and replaced by phone strips: one vertical line diagram per line, like the strip maps above train doors. Each stop is a full-width button that expands its note in place; interchanges show the other lines' bullets as "change for".
+- **1100px:** the side column drops below the map; the nameboard takes the left 1.6fr and the hint sits on the right. Board rows go to two lines (destination and status, then the highlight) with the action spanning both.
+- **860px:** the network map and its side column are hidden and replaced by phone strips: one vertical line diagram per line, like the strip maps above train doors. Each stop is a full-width button that expands its note in place; interchanges show the other lines' bullets as "change for". The board now follows the hero, above the strips.
 - **800px:** work, DexFlow and skills grids collapse to one column; the career strip stops being sticky.
 - **760px:** the hero goes single-column with the headshot first, capped at 17rem and overlapping the name by 2.5rem.
-- **720px:** header section links are hidden, leaving name and theme toggle.
-- **560px:** hero pills stretch to share the row and the facts stack vertically.
+- **720px:** header section links are hidden, leaving name and theme toggle. The phone action bar takes over (Resume and Email at the bottom), and each Work line shows its figures and first point, with the rest behind "Show all N points".
+- **560px:** hero pills stretch to share the row and the facts stack vertically. Board rows become one line (bullet and flipping text; the destination joins the highlights as "To …"), and the Rerun buttons move under the board.
 
-Touch targets: pills and strip stop buttons are at least 2.9rem tall; map station buttons have a 46px hit circle.
+Touch targets: pills and strip stop buttons are at least 2.9rem tall; text buttons, skill rows and phone board buttons at least 2.75rem; map station buttons have a 46px hit circle.
 
 ## Elevation & Depth
 
-The system is flat. There is no `box-shadow` anywhere. Depth is conveyed the way a printed map does it: weight of ink (a 3px ink border and solid ink band on the nameboard, 2.5px ink borders on pills), paper knockouts (station labels on a paper chip; SVG labels haloed with a 6px paper stroke painted under the text) so text reads cleanly over track, and the stacking of interchange circles over tracks and ticks. The one translucent layer is the sticky header (92% paper, 10px blur), so the map shows faintly as it passes under.
+The system is flat. There is no `box-shadow` anywhere. Depth is conveyed the way a printed map does it: weight of ink (a 3px ink border and solid ink band on the nameboard, 2.5px ink borders on pills, the solid black departure board), paper knockouts (station labels on a paper chip; SVG labels haloed with a 6px paper stroke painted under the text) so text reads cleanly over track, and the stacking of interchange circles over tracks and ticks. The one translucent layer is the sticky header (92% paper, 10px blur), so the map shows faintly as it passes under.
 
 ### Named Rules
 **The Flat Paper Rule.** No shadows, no glows, no lifted cards. If something needs to stand forward, give it ink: a heavier border, an ink band, or an ink fill.
@@ -283,7 +326,9 @@ The geometry is the metro diagram's.
 - **Tracks:** 14-unit strokes with round caps and joins on the network map (12 on the DexFlow figure, 9–10px solid bars in strips and the contact terminus, 7px in the career strip). Tracks run horizontally, vertically or at 45 degrees, nothing else.
 - **Stops:** ordinary stops on the map are 9-unit ticks on the label side; line ends are 12-unit bars across the line (diagonal for a diagonal end). On phone strips the same grammar is a 0.75rem tick to the right of the line and a 1.6rem bar across it at each end.
 - **Interchanges:** white circles with a heavy ink ring (r15 with a 6-unit ring on the map, 5px ring on strips). The ink ring also marks "you are here": the selected station's open halo, the current role at the top of the career strip, and the terminus at the contact section.
-- **Corners:** pills are fully rounded (999px). Bullets, the theme toggle, fact markers and stops are circles. The nameboard has a 10px corner; station label chips 4px; the focus ring 6px. Nothing else is rounded.
+- **Corners:** pills are fully rounded (999px). Bullets, the theme toggle, fact markers and stops are circles. The nameboard and the departure board have a 10px corner; station label chips 4px; flap tiles 2px; the focus ring 6px. Nothing else is rounded.
+- **Flap tiles:** 0.94em wide by 1.42em tall, 0.12em apart, with a 1px hinge line across the middle in Board Black that the letters fold on.
+- **Express:** two coupled cars (42 x 18 units each, 5-unit ink outline) on the map; on a strip, a 54px pill with a 3px coupling line across its middle.
 - **Headshot:** a transparent background-removed cut-out (WebP with alpha, 760px square), shown square with `object-fit: cover` and a bottom-only fade into the paper (solid to 72%, transparent by 99%). No frame, ring or circle crop.
 
 ### Named Rules
@@ -307,7 +352,27 @@ Coloured circles carrying the line letter in 800 weight, in three sizes (1.35, 1
 The signature panel beside the map, modelled on a platform name sign. A paper board with a 3px ink border and 10px corner; a solid ink band across the top holds the station's line bullets and its name in 900 weight; the body below holds the note (min-height 8.5rem so the board does not jump) and any station links in 700 weight. It announces changes politely to assistive technology.
 
 ### Network Map
-The full-width map under the hero. Tracks in their line colours, ticks, bars and interchanges drawn in SVG; each station is a transparent 46px circular button with its name on a paper chip beside it. Hover underlines the name (2px); the selected station gets an inverted ink chip and an ink halo around its stop. The Airflow station is selected on load so the nameboard is never empty.
+The full-width map under the hero. Tracks in their line colours, ticks, bars and interchanges drawn in SVG; each station is a transparent 46px circular button with its name on a paper chip beside it. Hover underlines the name (2px); the selected station gets an inverted ink chip and an ink halo around its stop; keyboard focus is a 3px ink ring. The Databricks station is selected on load so the nameboard is never empty and opens on the 45–60% runtime figure.
+
+**Picking out a line.** Hovering or focusing a board row, a running express, a skill in the index or "See it on the map" in Work picks out its line(s): every track, tick, interchange and car not on them drops to 16% (labels 40%, other cars hidden) until the hover ends, the express lands, or 4 seconds pass.
+
+### Departure Board
+The black board under the map (above the strips on phones), modelled on a split-flap station board. Header: `DEPARTURES`, a live `PUNE HH:MM` clock (Asia/Kolkata, so remote recruiters see local time; `PAUSED` while paused) and a Pause / Resume trains button. One row per line: bullet, destination (the line's terminus: Snowflake, Fact tables, Databricks, Your team, DexFlow), a 22-character highlight that flips to the next every 7 seconds (rows offset by 1.4 s, so the board turns in a slow wave), a status, and an action:
+- Snowflake and Lakehouse: status counts down to the next car pulling out ("In 4 sec", "Now" as a car appears on the map); action **Rerun**.
+- Migration: countdown only (no "arrived": the resume doesn't say the migration finished).
+- Career: status `BOARDING`; action **Get in touch** (to #contact).
+- DexFlow: status `LIVE`; action **Open DexFlow** (a share link that opens straight onto a drawn lineage graph).
+
+**Rerun** sends an express down the line: the row's status reads `EXPRESS` and its text steps through the stations (`AT AIRFLOW (MWAA)` …) as they flash, then `LANDED` and `NO DUPLICATES` (Lakehouse: `MERGED, NO DUPLICATES`) for 3.5 seconds; a polite live region says the same in words, and the button is disabled while the express runs. Every highlight is a confirmed number from `profile.js`; screen readers get each row as one sentence with all its highlights, and the tiles are hidden from them. A footer line explains Rerun.
+
+### Figure Line
+Each Work line opens with three results hanging off a 7px line-coloured track like stops: a 7px tick down from the track, the value in Figure type, a short caption beneath. Below it the points (all on desktop; the first, plus "Show all N points", up to 720px) and two text buttons: "Show all N points" and "See it on the map".
+
+### Copy Email, Phone Action Bar, Skill Rows
+- Every "Email me" keeps its mail link and also copies the address, then says "Copied saynam1101@gmail.com" under the buttons for 4 seconds (or shows the address if copying is blocked), so a computer without a mail app is never a dead end. Contact adds an explicit Copy text button after the address.
+- Up to 720px, a paper bar with a hairline top edge slides up from the bottom once the hero buttons scroll away (Resume as the filled pill, Email me as the outline) and slides away at Contact.
+- Skill index rows are buttons: a click scrolls to the map (or the phone strip stop), selects the tool's station and picks out its lines.
+- Text buttons read like links: 700 weight, 2px underline at 0.2em offset, 3px on hover.
 
 ### Phone Strip Diagrams
 Below 860px, each line becomes a vertical strip: the line bullet and name as a heading, then a 9px coloured bar down the left with ticks, end bars and ringed interchanges drawn per stop. Each stop is a full-width button (name in 700, sub-line in 500 Legend Grey); the open stop is underlined 3px and its note opens directly beneath it. Interchanges list the other lines' small bullets after the name.
@@ -324,9 +389,13 @@ A small purple branch diagram: two source stops merging at an ink-ringed interch
 ### Motion
 Load: each track draws itself in over 0.9s on `cubic-bezier(0.16, 1, 0.3, 1)`, staggered 0.15s per line in line order (S, L, M, C, D).
 
-Running network (`src/components/useTraffic.js`): after 1.3s one shared requestAnimationFrame clock moves train cars along every line. Data lines carry paper cars with an ink outline (S 3 cars, L 3, M 2, D 1) at constant speed, fading in and out at the line ends. The Career line carries one solid-ink car that stops at each milestone and starts over. A station's tick (or interchange fill) turns ink for 0.42s as a car passes. The nameboard band shows a live "Next batch in N s" readout for the selected station. Phone strips run one car per line on the same clock. The clock pauses when the map is off-screen or the tab is hidden.
+Running network (`src/components/useTraffic.js`): after 1.3s one shared requestAnimationFrame clock moves train cars along every line. Data lines carry paper cars with an ink outline (S 3 cars, L 3, M 2, D 1) at constant speed, fading in and out at the line ends and turning smoothly through 45-degree bends (positions come from the path data in `track.js`, not from the DOM). The Career line carries one solid-ink car that stops at each milestone and starts over. A station's tick (or interchange fill) turns ink for 0.42s as a car passes. The nameboard band shows a live "Next batch in N s" readout for the selected station. Phone strips run one car per line on the same clock. The clock holds when the map is off-screen or the tab is hidden.
 
-Under `prefers-reduced-motion: reduce` the draw-in and the trains are removed, all transitions are disabled and smooth scrolling is turned off.
+Departure board (`src/components/flap.js`): the board boots blank and flips in the first time it scrolls into view (title, then destinations row by row, then the rest). A changing tile folds through up to five drum letters (rotateX, 76ms a step, 16ms stagger left to right); countdown digits take a single quick flip. An express runs 1.9 times the line's speed with an ease-in-out, so it pulls away and brakes into the terminus.
+
+Pause: the board's Pause button freezes the whole clock (cars, flips, countdowns, the nameboard readout) and is remembered for the visit. An express still runs while paused, because the visitor asked for it.
+
+Under `prefers-reduced-motion: reduce` the draw-in, the trains and the flips are removed: the board is filled once with still text, Rerun shows its result at once, the Pause button is hidden, all transitions are disabled and smooth scrolling is turned off.
 
 ## Do's and Don'ts
 
@@ -337,8 +406,9 @@ Under `prefers-reduced-motion: reduce` the draw-in and the trains are removed, a
 - **Do** put text that crosses a track on a paper knockout (a paper chip or a paper stroke halo).
 - **Do** define every colour on both maps: `:root` for day, and the night values under `prefers-color-scheme: dark` and `[data-theme='dark']`.
 - **Do** keep the one filled ink pill per action group, with outline pills beside it.
-- **Do** keep motion to the draw-in plus the running trains on one shared clock, and remove both under reduced motion.
+- **Do** keep all motion (draw-in, running trains, board flips, expresses) on one shared clock, stop it with Pause, and remove it under reduced motion.
 - **Do** keep the headshot a cut-out on paper with a bottom-only fade.
+- **Do** keep every board highlight and figure to a confirmed number in PRODUCT.md, at most 22 characters for the board.
 
 ### Don't:
 - **Don't** add box-shadows, glows or lifted cards; give emphasis with ink instead.
@@ -348,3 +418,4 @@ Under `prefers-reduced-motion: reduce` the draw-in and the trains are removed, a
 - **Don't** lay out work as a grid of project cards under a split hero; work belongs on lines.
 - **Don't** turn the night map into a terminal: no monospace body text, no green-on-black.
 - **Don't** frame or circle-crop the headshot, or fade it at the sides.
+- **Don't** let the board claim what the work doesn't: no "arrived" for unfinished projects, no simulated metric presented as a real one.

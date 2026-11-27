@@ -13,6 +13,10 @@
   --line-c: #007f45; /* Career line */
   --line-d: #7a3f9d; /* DexFlow branch */
   --bullet-text: #ffffff;
+  /* The departure board is a physical object: a black board with white flaps by day and by night */
+  --board: #161616;
+  --board-ink: #ffffff;
+  --board-edge: transparent;
 
   --font: 'Overpass Variable', 'Overpass', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
@@ -36,6 +40,7 @@
     --line-c: #33c47f;
     --line-d: #b685e3;
     --bullet-text: #0f1318;
+    --board-edge: #2b3139;
     color-scheme: dark;
   }
 }
@@ -52,6 +57,7 @@
   --line-c: #33c47f;
   --line-d: #b685e3;
   --bullet-text: #0f1318;
+  --board-edge: #2b3139;
   color-scheme: dark;
 }
 
@@ -77,6 +83,7 @@ body {
 h1, h2, h3, p, ul, ol, figure { margin: 0; }
 
 h1, h2, h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
 
 ::selection { background: var(--line-m); color: #161616; }
 
@@ -229,7 +236,19 @@ a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 2px
 
 .hero-intro { margin-top: 1rem; max-width: 52ch; font-size: clamp(1.02rem, 1.5vw, 1.15rem); }
 
-.hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+.hero-actions { position: relative; display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+
+/* "Copied …" status under the email buttons; empty (and invisible) until a copy */
+.copy-status {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 0.55rem);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+.copy-status strong { color: var(--ink); font-weight: 700; }
+.copy-status.is-inline { position: static; min-height: 1.4rem; margin-top: 0.4rem; }
 
 /* Transparent cut-out photo; only the bottom fades into the map paper */
 .hero-photo { align-self: stretch; display: flex; align-items: flex-end; }
@@ -278,15 +297,23 @@ a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 2px
 
 @keyframes draw { from { stroke-dashoffset: 1; } }
 
-.tick { stroke: var(--c); stroke-linecap: butt; transition: stroke 0.35s var(--ease); }
+.track { transition: opacity 0.25s var(--ease); }
+.tick { stroke: var(--c); stroke-linecap: butt; transition: stroke 0.35s var(--ease), opacity 0.25s var(--ease); }
 .tick.lit { stroke: var(--ink); transition-duration: 0.06s; }
-.stop-interchange { fill: var(--paper); stroke: var(--ink); stroke-width: 6; transition: fill 0.35s var(--ease); }
+.stop-interchange { fill: var(--paper); stroke: var(--ink); stroke-width: 6; transition: fill 0.35s var(--ease), opacity 0.25s var(--ease); }
 .stop-interchange.lit { fill: var(--ink); transition-duration: 0.06s; }
 
-/* Trains: paper cars with an ink outline; the Career line's train is solid ink ("you") */
+/* Trains: paper cars with an ink outline; the Career line's train is solid ink ("you").
+   An express (Rerun) is two coupled cars with a heavier outline. */
 .packet rect { fill: var(--paper); stroke: var(--ink); stroke-width: 3.5; }
 .packet-C rect { fill: var(--ink); }
+.express rect { fill: var(--paper); stroke: var(--ink); stroke-width: 5; }
 .stop-selected { fill: none; stroke: var(--ink); stroke-width: 3; }
+
+/* One line picked out (board hover, an express, a skill): everything else steps back */
+.is-dim { opacity: 0.16; }
+.stop-btn.is-dim { opacity: 0.4; }
+.packet.is-dim, .express.is-dim { visibility: hidden; }
 
 .stop-btn {
   position: absolute;
@@ -300,7 +327,10 @@ a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 2px
   color: var(--ink);
   font: inherit;
   cursor: pointer;
+  transition: opacity 0.25s var(--ease);
 }
+/* Ink, not Lakehouse Blue: a blue ring disappears on the blue line's stations */
+.stop-btn:focus-visible { outline-color: var(--ink); }
 
 .stop-label {
   position: absolute;
@@ -308,14 +338,14 @@ a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 2px
   padding: 0.15rem 0.4rem 0.05rem;
   border-radius: 4px;
   background: var(--paper);
-  font-size: clamp(0.78rem, 1.05vw, 0.95rem);
+  font-size: clamp(0.8rem, 1.05vw, 0.95rem);
   font-weight: 700;
   line-height: 1.2;
   text-align: left;
 }
 .stop-label small {
   display: block;
-  font-size: 0.82em;
+  font-size: max(0.82em, 0.7rem);
   font-weight: 500;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
@@ -363,23 +393,160 @@ a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 2px
 
 .map-hint { font-size: 0.9rem; color: var(--muted); }
 
-.legend {
-  list-style: none;
-  padding: 0;
-  display: grid;
-  gap: 0.35rem;
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--muted);
-}
-.legend li { display: flex; align-items: center; gap: 0.5rem; }
-
 @media (max-width: 1100px) {
   .metro { grid-template-columns: 1fr; }
   .network-side { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: start; }
-  .network-side .map-hint { grid-column: 2; grid-row: 1; }
-  .network-side .legend { grid-column: 2; }
-  .nameboard { grid-row: 1 / span 2; }
+}
+
+/* ---- Departure board -------------------------------------------------- */
+/* An ink slab under the map. Every character is a split-flap tile (flap.js);
+   the traffic clock changes the text, and each tile flips to its new letter. */
+
+.board {
+  grid-column: 1 / -1;
+  --flap: clamp(0.8rem, 1.12vw, 1.06rem);
+  --tile: color-mix(in srgb, var(--board-ink) 11%, var(--board));
+  --board-rule: color-mix(in srgb, var(--board-ink) 16%, var(--board));
+  --board-quiet: color-mix(in srgb, var(--board-ink) 72%, var(--board));
+  padding: 0.9rem clamp(0.625rem, 2vw, 1.5rem) 1rem;
+  border: 1px solid var(--board-edge);
+  border-radius: 10px;
+  background: var(--board);
+  color: var(--board-ink);
+}
+
+.board-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid var(--board-rule);
+}
+.board-clock { margin-left: auto; }
+
+.board-rows { list-style: none; padding: 0; margin: 0; }
+
+.board-row {
+  display: grid;
+  grid-template-columns: auto auto auto auto minmax(0, 1fr);
+  grid-template-areas: 'bullet to text status action';
+  align-items: center;
+  column-gap: clamp(0.75rem, 2.2vw, 2.25rem);
+  margin-inline: -0.5rem;
+  padding: 0.55rem 0.5rem;
+  transition: background-color 0.15s;
+}
+.board-row + .board-row { border-top: 1px solid var(--board-rule); }
+.board-row:hover, .board-row:focus-within { background: color-mix(in srgb, var(--board-ink) 6%, var(--board)); }
+.board-row > .bullet { grid-area: bullet; }
+.board-fields { display: contents; }
+.board-to { grid-area: to; }
+.board-text { grid-area: text; }
+.board-status { grid-area: status; }
+.board-action { grid-area: action; justify-self: end; }
+
+.flaps {
+  display: inline-flex;
+  gap: 0.12em;
+  font-size: var(--flap);
+  font-weight: 800;
+  line-height: 1;
+}
+.flap {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 0.94em;
+  height: 1.42em;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--tile);
+  perspective: 5em;
+}
+/* the hinge the flaps fold on */
+.flap::after {
+  content: '';
+  position: absolute;
+  inset: calc(50% - 0.5px) 0 auto;
+  height: 1px;
+  background: var(--board);
+  opacity: 0.85;
+}
+.flap-face { display: block; padding-top: 0.13em; backface-visibility: hidden; }
+
+.board-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 2.5rem;
+  padding: 0.5rem 1rem 0.4rem;
+  border: 2px solid var(--board-ink);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--board-ink);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.1;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+.board-btn svg { flex: none; margin-top: -0.1em; }
+.board-btn:hover { background: var(--board-ink); color: var(--board); }
+.board-btn:disabled { opacity: 0.5; cursor: default; }
+.board-btn:disabled:hover { background: transparent; color: var(--board-ink); }
+.board :focus-visible { outline-color: var(--board-ink); }
+
+.board-foot {
+  margin-top: 0.4rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--board-rule);
+  font-size: 0.875rem;
+  color: var(--board-quiet);
+}
+
+.board-phone-actions { display: none; }
+
+@media (max-width: 1100px) {
+  .board-row {
+    grid-template-columns: auto auto auto minmax(0, 1fr);
+    grid-template-areas:
+      'bullet to status action'
+      'bullet text text action';
+    row-gap: 0.35rem;
+  }
+  .board-row > .bullet { align-self: start; }
+}
+
+@media (max-width: 860px) {
+  .board { --flap: clamp(10.5px, calc(4.9vw - 7.2px), 12.5px); }
+}
+
+/* Phones: one line per row (bullet + flipping text); the reruns move under the board */
+@media (max-width: 560px) {
+  .board { --flap: clamp(9.9px, calc(3.9vw - 2.4px), 12.5px); }
+  .board-row {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas: 'bullet text';
+    column-gap: 0.5rem;
+    padding-block: 0.5rem;
+  }
+  .board-row > .bullet { align-self: center; }
+  .board .bullet { width: 1.6rem; height: 1.6rem; font-size: 0.85rem; }
+  .board-to, .board-status, .board-action { display: none; }
+  .board-phone-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--board-rule);
+  }
+  .board-phone-actions .board-btn { min-height: 2.75rem; }
+  .board-phone-actions .bullet { width: 1.35rem; height: 1.35rem; font-size: 0.75rem; }
 }
 
 /* Phone line diagrams */
@@ -419,6 +586,30 @@ a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 2px
   will-change: transform, opacity;
 }
 .strip-train-C { background: var(--ink); }
+
+/* the express a visitor sends with Rerun: two coupled cars */
+.strip-express {
+  position: absolute;
+  top: -27px;
+  left: calc(0.72rem + 4.5px - 8px);
+  width: 16px;
+  height: 54px;
+  border-radius: 999px;
+  background: var(--paper);
+  border: 4px solid var(--ink);
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+.strip-express::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(50% - 1.5px);
+  height: 3px;
+  background: var(--ink);
+}
 
 .strip li::after { transition: background-color 0.35s var(--ease); }
 .strip li.lit::after { background: var(--ink); transition-duration: 0.06s; }
@@ -562,9 +753,81 @@ a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 2px
 .line-guide-meta { margin-top: 0.2rem; color: var(--muted); font-size: 0.95rem; }
 .line-guide ul { max-width: 70ch; }
 
+/* Results first: each figure hangs off the line like a stop, its value where the name would be */
+.section .figures {
+  --c: var(--ink);
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 1.25rem;
+  max-width: 44rem;
+  margin: 0 0 1.5rem;
+  padding: 1.4rem 0 0;
+  list-style: none;
+}
+.figures::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 7px;
+  background: var(--c);
+}
+.figures li { position: relative; display: grid; gap: 0.35rem; align-content: start; }
+.figures li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: calc(-1.4rem + 7px);
+  width: 7px;
+  height: 0.85rem;
+  background: var(--c);
+}
+.figures strong {
+  font-size: clamp(1.45rem, 3.2vw, 2.5rem);
+  white-space: nowrap;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.figures span { font-size: 0.95rem; line-height: 1.35; color: var(--muted); }
+.line-guide-S .figures { --c: var(--line-s); }
+.line-guide-L .figures { --c: var(--line-l); }
+.line-guide-M .figures { --c: var(--line-m); }
+
+.line-guide-actions { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-top: 0.5rem; }
+.line-guide-actions .points-toggle { display: none; }
+
+/* A button that reads like a link: "See it on the map", "Show all points", "Copy" */
+.text-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+.text-btn svg { flex: none; margin-top: -0.12em; }
+.text-btn:hover { text-decoration-thickness: 3px; }
+
 @media (max-width: 800px) {
   .work-grid { grid-template-columns: 1fr; }
   .career { position: static; }
+}
+
+@media (max-width: 720px) {
+  .points:not(.is-open) li:nth-child(n + 2) { display: none; }
+  .line-guide-actions .points-toggle { display: inline-flex; }
 }
 
 /* DexFlow */
@@ -616,13 +879,22 @@ a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 2px
   column-gap: 3rem;
   display: block;
 }
-.skill-index li {
+.skill-index li { break-inside: avoid; }
+.skill-row {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  padding-block: 0.45rem;
-  break-inside: avoid;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.35rem 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
 }
+.skill-row:hover .skill-name { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
 .skill-name { font-weight: 700; }
 .leader { flex: 1; border-bottom: 2px dotted var(--rule); transform: translateY(0.2em); }
 .skill-lines { display: inline-flex; gap: 0.25rem; }
@@ -663,11 +935,47 @@ a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 2px
 .contact h2 { font-size: clamp(2.4rem, 6vw, 4.25rem); }
 .contact-lead { font-size: clamp(1.05rem, 1.8vw, 1.25rem); max-width: 52ch; }
 .contact-lead a { font-weight: 700; }
+.contact .row-actions { margin-top: 1rem; }
+.copy-btn { min-height: 0; vertical-align: baseline; font-size: 0.95rem; }
 
 .site-footer { padding-block: 2rem 3rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: 0.9rem; }
+
+/* Phones: Resume and Email one thumb away once the hero buttons scroll off */
+.phone-bar { display: none; }
+
+@media (max-width: 720px) {
+  .phone-bar {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 15;
+    display: flex;
+    gap: 0.6rem;
+    padding: 0.6rem var(--gutter) calc(0.6rem + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--rule);
+    background: var(--paper);
+    transform: translateY(110%);
+    visibility: hidden;
+    transition: transform 0.25s var(--ease), visibility 0s linear 0.25s;
+  }
+  .phone-bar[data-shown='true'] {
+    transform: none;
+    visibility: visible;
+    transition: transform 0.25s var(--ease), visibility 0s;
+  }
+  .phone-bar .pill { flex: 1 1 0; justify-content: center; }
+  .copy-status.phone-bar-status { top: auto; bottom: calc(100% + 0.5rem); left: var(--gutter); }
+  .copy-status.phone-bar-status:not(:empty) {
+    padding: 0.35rem 0.8rem 0.25rem;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .phone-bar-status strong { color: inherit; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .track { animation: none; }
+  .board-pause { display: none; }
   *, *::before, *::after { transition: none !important; }
 }

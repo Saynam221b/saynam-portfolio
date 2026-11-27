@@ -17,8 +17,8 @@ OWN-WORLD: White map paper, near-black ink, four line colours with named jobs (r
 
 STORY: In seconds the visitor reads name, role, 4+ years, Databricks Professional and sees two clear actions. Then they explore the map, tap stations, and read what was built and what it changed. Then they act: resume or email.
 
-FIRST VIEWPORT: Top-left map legend block: ringed headshot, name at display size, role line. Top-right: Download resume (filled pill) and Email me (outline pill). Below, full width: the network map, lines drawn in on load, with a station-information panel that answers the selected station. On phones the map becomes vertical line diagrams, as printed inside train cars.
+FIRST VIEWPORT: Top-left map legend block: name at display size, role line, three facts (years, Databricks Professional, 45–60% faster Spark), Download resume (filled pill) and Email me (outline pill); the cut-out headshot on the right. Below, full width: the network map, lines drawn in on load, with a station-information panel that answers the selected station (Databricks on load). Directly under the map: the split-flap departure board, one row per line, carrying the confirmed numbers. On phones the map becomes vertical line diagrams, as printed inside train cars, with the board above them.
 
-FORM: Metro map, Impeccable's pick (my rank 1 of 7), seed:34b6bad2c5715a6f. Signature interaction: select a station to read what was built there. Motion: lines draw once on load, in line order.
+FORM: Metro map, Impeccable's pick (my rank 1 of 7), seed:34b6bad2c5715a6f. Signature interactions: select a station to read what was built there; press Rerun on a board row to send an express down the line and watch it land with no duplicates. Motion: lines draw once on load, in line order; cars run on one shared clock; the board flips; Pause stops all of it.
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance

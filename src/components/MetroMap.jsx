@@ -1,20 +1,21 @@
-import { useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { lines, stations, person } from '../data/profile';
+import Bullet from './Bullet';
+import DepartureBoard from './DepartureBoard';
 import useTraffic from './useTraffic';
+
+export { Bullet };
 
 const W = 1200;
 const H = 500;
 const lineById = Object.fromEntries(lines.map(l => [l.id, l]));
 const byId = Object.fromEntries(stations.map(s => [s.id, s]));
 const trainCount = line => (line.traffic.dwell ? 1 : line.traffic.count);
+const PAUSE_KEY = 'metro-paused';
+const SHOW_MS = 4000; // how long a line stays picked out after "show it on the map"
 
-export function Bullet({ id, size = 'md' }) {
-  const line = lineById[id];
-  return (
-    <span className={`bullet bullet-${size} bullet-${id}`} title={line.name} aria-label={line.name}>
-      {id}
-    </span>
-  );
+function readPaused() {
+  try { return sessionStorage.getItem(PAUSE_KEY) === '1'; } catch { return false; }
 }
 
 // Ordinary stations are ticks on the label side; line ends are bars across the line.
@@ -32,6 +33,7 @@ function Tick({ s }) {
       x1={seg[0]} y1={seg[1]} x2={seg[2]} y2={seg[3]}
       className="tick"
       data-st={s.id}
+      data-lines={s.lines.join(' ')}
       style={{ '--c': lineById[s.lines[0]].color, strokeWidth: isBar ? 12 : 9 }}
     />
   );
@@ -70,14 +72,74 @@ function Nameboard({ station }) {
 
 // Desktop: the network diagram with a station nameboard beside it.
 // Phones: one vertical line diagram per line, like the strip maps above train doors.
-// Small train cars loop along every line; the Career line's train stops at each milestone.
+// Under both: the departure board. Small train cars loop along every line; the Career line's
+// car stops at each milestone; Rerun sends an express down a line.
 export default function MetroMap() {
-  const [selectedId, setSelectedId] = useState('airflow');
+  const [selectedId, setSelectedId] = useState('databricks');
+  const [paused, setPaused] = useState(readPaused);
+  const [hoverLine, setHoverLine] = useState(null);
+  const [runLine, setRunLine] = useState(null);
+  const [shown, setShown] = useState(null);
   const selected = byId[selectedId];
   const rootRef = useRef(null);
   const selectedRef = useRef(selectedId);
   selectedRef.current = selectedId;
-  useTraffic(rootRef, lines, stations, selectedRef);
+  const pausedRef = useRef(paused);
+  pausedRef.current = paused;
+  const controlRef = useRef(null);
+  useTraffic(rootRef, { lines, stations, selectedRef, pausedRef, controlRef });
+
+  // Pick out one line (board hover, a running express) or a few (a skill), dimming the rest.
+  const focus = hoverLine ? [hoverLine] : runLine ? [runLine] : shown;
+  const focusKey = focus ? focus.join(' ') : '';
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    const keep = focusKey ? focusKey.split(' ') : null;
+    root.querySelectorAll('.network [data-line], .network [data-lines]').forEach(el => {
+      const own = (el.dataset.lines || el.dataset.line).split(' ');
+      el.classList.toggle('is-dim', !!keep && !own.some(id => keep.includes(id)));
+    });
+  }, [focusKey]);
+
+  const togglePause = useCallback(() => {
+    setPaused(p => {
+      try { sessionStorage.setItem(PAUSE_KEY, p ? '0' : '1'); } catch { /* storage blocked: pause for this page only */ }
+      return !p;
+    });
+  }, []);
+
+  const rerun = useCallback(async id => {
+    setRunLine(id);
+    await controlRef.current?.rerun(id);
+    setRunLine(current => (current === id ? null : current));
+  }, []);
+
+  // "Show it on the map" from the skills index and the work section.
+  useEffect(() => {
+    let timer = 0;
+    const onShow = e => {
+      const { station, lines: ls } = e.detail || {};
+      if (station && byId[station]) setSelectedId(station);
+      const picked = ls?.length ? ls : station ? byId[station]?.lines : null;
+      setShown(picked || null);
+      clearTimeout(timer);
+      timer = setTimeout(() => setShown(null), SHOW_MS);
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const phone = window.matchMedia('(max-width: 860px)').matches;
+      const root = rootRef.current;
+      const target = phone
+        ? (station && root?.querySelector(`.strip li[data-stop="${station}"]`))
+          || (picked && root?.querySelector(`.strip[data-line="${picked[0]}"]`))
+        : document.getElementById('map');
+      target?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: phone ? 'center' : 'start' });
+    };
+    window.addEventListener('metro:show', onShow);
+    return () => {
+      window.removeEventListener('metro:show', onShow);
+      clearTimeout(timer);
+    };
+  }, []);
 
   return (
     <div className="metro" ref={rootRef}>
@@ -101,8 +163,14 @@ export default function MetroMap() {
               </g>
             )),
           )}
+          {lines.filter(l => l.board?.rerun).map(l => (
+            <g key={`express-${l.id}`} className="express" data-line={l.id} opacity="0">
+              <rect x="-44" y="-9" width="42" height="18" rx="9" />
+              <rect x="2" y="-9" width="42" height="18" rx="9" />
+            </g>
+          ))}
           {stations.filter(s => s.interchange).map(s => (
-            <circle key={s.id} cx={s.x} cy={s.y} r={15} className="stop-interchange" data-st={s.id} />
+            <circle key={s.id} cx={s.x} cy={s.y} r={15} className="stop-interchange" data-st={s.id} data-lines={s.lines.join(' ')} />
           ))}
           {selected && (
             <circle cx={selected.x} cy={selected.y} r={selected.interchange ? 27 : 22} className="stop-selected" />
@@ -114,6 +182,7 @@ export default function MetroMap() {
             key={s.id}
             type="button"
             className={`stop-btn label-${s.label}`}
+            data-lines={s.lines.join(' ')}
             style={{ left: `${(s.x / W) * 100}%`, top: `${(s.y / H) * 100}%` }}
             aria-pressed={s.id === selectedId}
             onClick={() => setSelectedId(s.id)}
@@ -129,12 +198,15 @@ export default function MetroMap() {
       <aside className="network-side">
         {selected && <Nameboard station={selected} />}
         <p className="map-hint">{person.mapHint}</p>
-        <ul className="legend" aria-label="Lines">
-          {lines.map(l => (
-            <li key={l.id}><Bullet id={l.id} size="sm" /> {l.name}</li>
-          ))}
-        </ul>
       </aside>
+
+      <DepartureBoard
+        lines={lines}
+        paused={paused}
+        onTogglePause={togglePause}
+        onRerun={rerun}
+        onFocusLine={setHoverLine}
+      />
 
       <div className="strips">
         <p className="map-hint">{person.stripHint}</p>
@@ -171,6 +243,7 @@ export default function MetroMap() {
                 })}
               </ol>
               <span className={`strip-train strip-train-${l.id}`} aria-hidden="true" />
+              {l.board?.rerun && <span className="strip-express" aria-hidden="true" />}
             </div>
           </section>
         ))}
