@@ -1,0 +1,661 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-27T11:13:25Z",
+  "title": "Design System: Saynam Sharma, Data Engineer",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Map Paper",
+        "canonical": "oklch(100.0% 0.000 89.9)",
+        "purpose": "Page background, label knockouts, interchange fill (day).",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "Panel Grey",
+        "canonical": "oklch(96.7% 0.002 247.8)",
+        "purpose": "Outline pill hover fill only (day).",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#414242",
+          "#606162",
+          "#818283",
+          "#a4a5a6",
+          "#c8c9ca",
+          "#eeeeef"
+        ]
+      },
+      "ink": {
+        "role": "primary",
+        "displayName": "Map Ink",
+        "canonical": "oklch(20.0% 0.000 89.9)",
+        "purpose": "All text, borders, nameboard band, interchange rings, filled pill (day).",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Legend Grey",
+        "canonical": "oklch(46.6% 0.011 258.4)",
+        "purpose": "Secondary text, nav at rest, dates, legend (day).",
+        "tonalRamp": [
+          "#0a0b0c",
+          "#242527",
+          "#404246",
+          "#5e6166",
+          "#7e8389",
+          "#a2a5ab",
+          "#c6c9cd",
+          "#edeff2"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "oklch(89.4% 0.005 258.3)",
+        "purpose": "Section dividers, header edge, toggle ring, index leaders (day).",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#242526",
+          "#414244",
+          "#606163",
+          "#818285",
+          "#a4a5a7",
+          "#c8c9cb",
+          "#eeeef0"
+        ]
+      },
+      "line-s": {
+        "role": "secondary",
+        "displayName": "Snowflake Red",
+        "canonical": "oklch(56.7% 0.207 29.5)",
+        "purpose": "S line: Oracle Fusion to Snowflake ETL. Also the caret.",
+        "tonalRamp": [
+          "#1c0201",
+          "#480b07",
+          "#781a12",
+          "#ad291e",
+          "#e33d2e",
+          "#fb7765",
+          "#ffa999",
+          "#ffd9cd"
+        ]
+      },
+      "line-l": {
+        "role": "secondary",
+        "displayName": "Lakehouse Blue",
+        "canonical": "oklch(49.4% 0.175 257.9)",
+        "purpose": "L line: Databricks lakehouse pipelines. Also the focus ring.",
+        "tonalRamp": [
+          "#020b1d",
+          "#09244a",
+          "#17407b",
+          "#255fb1",
+          "#3780e7",
+          "#6ba6fb",
+          "#9ecbff",
+          "#d1f1ff"
+        ]
+      },
+      "line-m": {
+        "role": "secondary",
+        "displayName": "Migration Amber",
+        "canonical": "oklch(77.5% 0.163 76.2)",
+        "purpose": "M line: SSIS to Databricks migration. Also text selection.",
+        "tonalRamp": [
+          "#150800",
+          "#381f00",
+          "#603800",
+          "#8b5300",
+          "#b77100",
+          "#d39938",
+          "#eec17e",
+          "#ffe9bc"
+        ]
+      },
+      "line-c": {
+        "role": "secondary",
+        "displayName": "Career Green",
+        "canonical": "oklch(55.3% 0.139 154.2)",
+        "purpose": "C line: education to current role; career strip; contact terminus.",
+        "tonalRamp": [
+          "#010f05",
+          "#052d17",
+          "#0d4f2c",
+          "#187342",
+          "#289a5b",
+          "#69b985",
+          "#9edab0",
+          "#d1fbdd"
+        ]
+      },
+      "line-d": {
+        "role": "secondary",
+        "displayName": "DexFlow Purple",
+        "canonical": "oklch(48.4% 0.153 310.9)",
+        "purpose": "D branch: DexFlow side project, leaving the Career line at Data Engineer II.",
+        "tonalRamp": [
+          "#100617",
+          "#2f1a3d",
+          "#523167",
+          "#784995",
+          "#9f64c4",
+          "#bd8edd",
+          "#ddb8f6",
+          "#fce3ff"
+        ]
+      },
+      "bullet-text": {
+        "role": "neutral",
+        "displayName": "Bullet Letter",
+        "canonical": "oklch(100.0% 0.000 89.9)",
+        "purpose": "Letter on line bullets (day).",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "fixed-ink": {
+        "role": "neutral",
+        "displayName": "Fixed Ink",
+        "canonical": "oklch(20.0% 0.000 89.9)",
+        "purpose": "Literal #161616 on amber in both maps: M bullet letter and ::selection text.",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "night-paper": {
+        "role": "neutral",
+        "displayName": "Night Map Paper",
+        "canonical": "oklch(18.5% 0.012 254.1)",
+        "purpose": "Page background, label knockouts, interchange fill . Night map value.",
+        "tonalRamp": [
+          "#0a0b0c",
+          "#232528",
+          "#3f4246",
+          "#5d6267",
+          "#7e838a",
+          "#a1a5ab",
+          "#c6c9ce",
+          "#eceff2"
+        ]
+      },
+      "night-panel": {
+        "role": "neutral",
+        "displayName": "Night Panel Grey",
+        "canonical": "oklch(22.4% 0.014 253.1)",
+        "purpose": "Outline pill hover fill only . Night map value.",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#232528",
+          "#3f4247",
+          "#5d6268",
+          "#7d838b",
+          "#a0a6ac",
+          "#c5cacf",
+          "#eceff2"
+        ]
+      },
+      "night-ink": {
+        "role": "primary",
+        "displayName": "Night Map Ink",
+        "canonical": "oklch(96.1% 0.003 264.5)",
+        "purpose": "All text, borders, nameboard band, interchange rings, filled pill . Night map value.",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252526",
+          "#414243",
+          "#606163",
+          "#818284",
+          "#a4a5a6",
+          "#c8c9ca",
+          "#eeeeef"
+        ]
+      },
+      "night-muted": {
+        "role": "neutral",
+        "displayName": "Night Legend Grey",
+        "canonical": "oklch(74.2% 0.013 255.5)",
+        "purpose": "Secondary text, nav at rest, dates, legend . Night map value.",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#232528",
+          "#3f4247",
+          "#5d6268",
+          "#7d838a",
+          "#a1a5ac",
+          "#c6c9ce",
+          "#eceff2"
+        ]
+      },
+      "night-rule": {
+        "role": "neutral",
+        "displayName": "Night Hairline",
+        "canonical": "oklch(31.1% 0.017 255.6)",
+        "purpose": "Section dividers, header edge, toggle ring, index leaders . Night map value.",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#232529",
+          "#3e4248",
+          "#5c6269",
+          "#7c838c",
+          "#a0a6ad",
+          "#c5cad0",
+          "#ebeff3"
+        ]
+      },
+      "night-line-s": {
+        "role": "secondary",
+        "displayName": "Night Snowflake Red",
+        "canonical": "oklch(68.7% 0.203 27.8)",
+        "purpose": "S line: Oracle Fusion to Snowflake ETL. Also the caret. Night map value.",
+        "tonalRamp": [
+          "#1c0202",
+          "#470c09",
+          "#781b17",
+          "#ac2b25",
+          "#e13f37",
+          "#fa786a",
+          "#ffa99c",
+          "#ffdacf"
+        ]
+      },
+      "night-line-l": {
+        "role": "secondary",
+        "displayName": "Night Lakehouse Blue",
+        "canonical": "oklch(70.7% 0.155 255.7)",
+        "purpose": "L line: Databricks lakehouse pipelines. Also the focus ring. Night map value.",
+        "tonalRamp": [
+          "#020b1b",
+          "#0b2545",
+          "#1a4275",
+          "#2961a8",
+          "#3c82dc",
+          "#6fa7f1",
+          "#a1ccff",
+          "#d2f1ff"
+        ]
+      },
+      "night-line-m": {
+        "role": "secondary",
+        "displayName": "Night Migration Amber",
+        "canonical": "oklch(84.8% 0.156 82.4)",
+        "purpose": "M line: SSIS to Databricks migration. Also text selection. Night map value.",
+        "tonalRamp": [
+          "#130900",
+          "#352100",
+          "#5b3b00",
+          "#845700",
+          "#af7600",
+          "#cb9d3c",
+          "#e8c480",
+          "#ffebbd"
+        ]
+      },
+      "night-line-c": {
+        "role": "secondary",
+        "displayName": "Night Career Green",
+        "canonical": "oklch(72.9% 0.157 157.3)",
+        "purpose": "C line: education to current role; career strip; contact terminus. Night map value.",
+        "tonalRamp": [
+          "#001005",
+          "#002f17",
+          "#00512c",
+          "#007642",
+          "#009d5b",
+          "#57bc86",
+          "#94dcb1",
+          "#cbfcdd"
+        ]
+      },
+      "night-line-d": {
+        "role": "secondary",
+        "displayName": "Night DexFlow Purple",
+        "canonical": "oklch(70.1% 0.142 307.1)",
+        "purpose": "D branch: DexFlow side project, leaving the Career line at Data Engineer II. Night map value.",
+        "tonalRamp": [
+          "#0f0717",
+          "#2d1c3c",
+          "#4f3367",
+          "#734d94",
+          "#9969c3",
+          "#b892dd",
+          "#d8bbf6",
+          "#f9e5ff"
+        ]
+      },
+      "night-bullet-text": {
+        "role": "neutral",
+        "displayName": "Night Bullet Letter",
+        "canonical": "oklch(18.5% 0.012 254.1)",
+        "purpose": "Letter on line bullets . Night map value.",
+        "tonalRamp": [
+          "#0a0b0c",
+          "#232528",
+          "#3f4246",
+          "#5d6267",
+          "#7e838a",
+          "#a1a5ab",
+          "#c6c9ce",
+          "#eceff2"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The name in the hero, once per page.",
+        "fluidSize": "clamp(2.6rem, 6.4vw, 5.25rem)"
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section titles, optionally led by a large line bullet.",
+        "fluidSize": "clamp(1.9rem, 4vw, 2.9rem)"
+      },
+      "headline-terminus": {
+        "displayName": "Headline, terminus",
+        "purpose": "The contact section headline (\"Next stop\").",
+        "fluidSize": "clamp(2.4rem, 6vw, 4.25rem)"
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "The name of each work line.",
+        "fluidSize": "clamp(1.25rem, 2.2vw, 1.55rem)"
+      },
+      "title-board": {
+        "displayName": "Title, nameboard",
+        "purpose": "Station name in the nameboard ink band."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Hero role line and DexFlow summary.",
+        "fluidSize": "clamp(1.2rem, 2.2vw, 1.5rem)"
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "All running text; 52-70ch measures."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Station names on the network map.",
+        "fluidSize": "clamp(0.78rem, 1.05vw, 0.95rem)"
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Legend and small notes."
+      },
+      "bullet": {
+        "displayName": "Bullet",
+        "purpose": "Line letters in bullets; 0.75/1/1.4rem for sm/md/lg, nudged down 0.12em."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "SQL identifiers in the DexFlow figure only."
+      }
+    },
+    "themes": [
+      {
+        "name": "day",
+        "selector": ":root",
+        "purpose": "White map paper. Default."
+      },
+      {
+        "name": "night",
+        "selector": "@media (prefers-color-scheme: dark) :root:not([data-theme='light']), :root[data-theme='dark']",
+        "purpose": "Night map; night-* tokens replace their day counterparts. Manual toggle persists in localStorage key portfolio-theme."
+      }
+    ],
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The one easing curve (--ease), used by the track draw-in."
+      },
+      {
+        "name": "track-draw",
+        "value": "stroke-dashoffset 1 to 0 over 0.9s, pathLength=1",
+        "purpose": "Each map track draws itself in once on load."
+      },
+      {
+        "name": "track-stagger",
+        "value": "0.15s per line, in line order S, L, M, C, D",
+        "purpose": "Lines draw in sequence."
+      },
+      {
+        "name": "state-transition",
+        "value": "background-color 0.15s, color 0.15s",
+        "purpose": "Pill hover."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "prefers-reduced-motion: reduce",
+        "purpose": "Removes the draw-in, disables all transitions and smooth scrolling."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "map-side-below",
+        "value": "1100px",
+        "purpose": "Nameboard, hint and legend move under the map."
+      },
+      {
+        "name": "strips",
+        "value": "860px",
+        "purpose": "Network map replaced by vertical phone strip diagrams."
+      },
+      {
+        "name": "single-column",
+        "value": "800px",
+        "purpose": "Work, DexFlow and skills grids collapse; career strip no longer sticky."
+      },
+      {
+        "name": "hero-stack",
+        "value": "760px",
+        "purpose": "Hero single column, headshot first at max 17rem."
+      },
+      {
+        "name": "nav-hidden",
+        "value": "720px",
+        "purpose": "Header section links hidden."
+      },
+      {
+        "name": "compact",
+        "value": "560px",
+        "purpose": "Hero pills stretch; facts stack."
+      }
+    ],
+    "focus": {
+      "value": "outline: 3px solid var(--line-l); outline-offset: 3px; border-radius: 6px",
+      "purpose": "Global :focus-visible ring."
+    },
+    "strokes": {
+      "track": 14,
+      "dexflow-track": 12,
+      "tick": 9,
+      "end-bar": 12,
+      "interchange-ring": 6,
+      "interchange-radius": 15,
+      "selected-halo": 3,
+      "grid": "1200 x 500, 0/45/90 degrees only"
+    },
+    "imagery": {
+      "headshot": "Transparent background-removed cut-out, WebP with alpha, 760px square; object-fit cover; mask linear-gradient(to bottom, #000 72%, transparent 99%), bottom-only fade. Provenance in public/headshot.webp.json."
+    },
+    "fonts": {
+      "Overpass Variable": "Self-hosted via @fontsource-variable/overpass (^5.3.0), imported in src/main.jsx."
+    }
+  },
+  "components": [
+    {
+      "name": "Filled Pill",
+      "kind": "button",
+      "refersTo": "button-pill-solid",
+      "description": "The one main action in a group: Download resume, Try DexFlow, Email me.",
+      "html": "<a class=\"ds-pill ds-pill-solid\" href=\"#\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><polyline points=\"7 10 12 15 17 10\"/><line x1=\"12\" y1=\"15\" x2=\"12\" y2=\"3\"/></svg> Download resume</a>",
+      "css": ".ds-pill { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.9rem; padding: 0.7rem 1.3rem 0.6rem; border: 2.5px solid var(--ink, #161616); border-radius: 999px; font-family: 'Overpass Variable', 'Overpass', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 1.0625rem; font-weight: 700; text-decoration: none; cursor: pointer; transition: background-color 0.15s, color 0.15s; } .ds-pill-solid { background: var(--ink, #161616); color: var(--paper, #fff); } .ds-pill-solid:hover { background: color-mix(in srgb, var(--ink, #161616) 82%, var(--paper, #fff)); } .ds-pill:focus-visible { outline: 3px solid var(--line-l, #0a5cc2); outline-offset: 3px; } .ds-pill svg { margin-top: -0.12em; }"
+    },
+    {
+      "name": "Outline Pill",
+      "kind": "button",
+      "refersTo": "button-pill",
+      "description": "Secondary actions beside the filled pill.",
+      "html": "<a class=\"ds-pill ds-pill-outline\" href=\"#\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z\"/><polyline points=\"22,6 12,13 2,6\"/></svg> Email me</a>",
+      "css": ".ds-pill { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.9rem; padding: 0.7rem 1.3rem 0.6rem; border: 2.5px solid var(--ink, #161616); border-radius: 999px; font-family: 'Overpass Variable', 'Overpass', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 1.0625rem; font-weight: 700; text-decoration: none; cursor: pointer; transition: background-color 0.15s, color 0.15s; } .ds-pill-outline { background: transparent; color: var(--ink, #161616); } .ds-pill-outline:hover { background: var(--panel, #f3f4f5); } .ds-pill:focus-visible { outline: 3px solid var(--line-l, #0a5cc2); outline-offset: 3px; } .ds-pill svg { margin-top: -0.12em; }"
+    },
+    {
+      "name": "Line Bullets",
+      "kind": "chip",
+      "refersTo": "bullet-md",
+      "description": "Letter bullets naming each line; sm, md, lg sizes. Amber always takes dark ink.",
+      "html": "<div class=\"ds-bullet-row\"><span class=\"ds-bullet ds-bullet-S\" aria-label=\"Snowflake line\">S</span><span class=\"ds-bullet ds-bullet-L\" aria-label=\"Lakehouse line\">L</span><span class=\"ds-bullet ds-bullet-M\" aria-label=\"Migration line\">M</span><span class=\"ds-bullet ds-bullet-C\" aria-label=\"Career line\">C</span><span class=\"ds-bullet ds-bullet-D\" aria-label=\"DexFlow branch\">D</span><span class=\"ds-bullet ds-bullet-lg ds-bullet-S\" aria-label=\"Snowflake line\">S</span><span class=\"ds-bullet ds-bullet-sm ds-bullet-L\" aria-label=\"Lakehouse line\">L</span></div>",
+      "css": ".ds-bullet { display: inline-grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 50%; color: var(--bullet-text, #fff); font-family: 'Overpass Variable', 'Overpass', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 1rem; font-weight: 800; line-height: 1; padding-top: 0.12em; } .ds-bullet-sm { width: 1.35rem; height: 1.35rem; font-size: 0.75rem; } .ds-bullet-lg { width: 2.75rem; height: 2.75rem; font-size: 1.4rem; } .ds-bullet-S { background: var(--line-s, #d52b1e); } .ds-bullet-L { background: var(--line-l, #0a5cc2); } .ds-bullet-M { background: var(--line-m, #f0a500); color: #161616; } .ds-bullet-C { background: var(--line-c, #007f45); } .ds-bullet-D { background: var(--line-d, #7a3f9d); } .ds-bullet-row { display: flex; gap: 0.4rem; align-items: center; }"
+    },
+    {
+      "name": "Station Nameboard",
+      "kind": "card",
+      "refersTo": "nameboard",
+      "description": "Platform-sign panel that answers the selected station.",
+      "html": "<div class=\"ds-board\"><div class=\"ds-board-band\"><span class=\"ds-bullet ds-bullet-S\" aria-label=\"Snowflake line\">S</span><h3>Airflow (MWAA)</h3></div><div class=\"ds-board-body\"><p>15+ DAGs on AWS MWAA. Every load is incremental and idempotent, so it can be rerun or backfilled.</p><p class=\"ds-board-links\"><a href=\"#\">Read more</a></p></div></div>",
+      "css": ".ds-bullet { display: inline-grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 50%; color: var(--bullet-text, #fff); font-family: 'Overpass Variable', 'Overpass', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 1rem; font-weight: 800; line-height: 1; padding-top: 0.12em; } .ds-bullet-sm { width: 1.35rem; height: 1.35rem; font-size: 0.75rem; } .ds-bullet-lg { width: 2.75rem; height: 2.75rem; font-size: 1.4rem; } .ds-bullet-S { background: var(--line-s, #d52b1e); } .ds-bullet-L { background: var(--line-l, #0a5cc2); } .ds-bullet-M { background: var(--line-m, #f0a500); color: #161616; } .ds-bullet-C { background: var(--line-c, #007f45); } .ds-bullet-D { background: var(--line-d, #7a3f9d); } .ds-bullet-row { display: flex; gap: 0.4rem; align-items: center; } .ds-board { max-width: 18rem; border: 3px solid var(--ink, #161616); border-radius: 10px; overflow: hidden; background: var(--paper, #fff); color: var(--ink, #161616); font-family: 'Overpass Variable', 'Overpass', system-ui, -apple-system, 'Segoe UI', sans-serif; } .ds-board-band { display: flex; align-items: center; gap: 0.75rem; padding: 0.8rem 1rem 0.65rem; background: var(--ink, #161616); color: var(--paper, #fff); } .ds-board-band h3 { margin: 0; font-size: 1.35rem; font-weight: 900; letter-spacing: -0.01em; line-height: 1.1; } .ds-board-body { padding: 0.9rem 1rem 1rem; } .ds-board-body p { margin: 0; font-size: 1rem; line-height: 1.55; } .ds-board-links { margin-top: 0.6rem !important; font-weight: 700; } .ds-board-links a { color: var(--ink, #161616); text-underline-offset: 0.2em; text-decoration-thickness: 2px; } .ds-board-links a:focus-visible { outline: 3px solid var(--line-l, #0a5cc2); outline-offset: 3px; border-radius: 6px; }"
+    },
+    {
+      "name": "Map Station",
+      "kind": "custom",
+      "refersTo": "stop-label",
+      "description": "A stretch of track with a tick stop, an interchange and a selected stop; labels sit on paper chips.",
+      "html": "<div class=\"ds-map\"><svg viewBox=\"0 0 360 120\" aria-hidden=\"true\"><path d=\"M20 70 H340\" class=\"ds-track\" style=\"stroke: var(--line-s, #d52b1e)\"/><line x1=\"20\" y1=\"53\" x2=\"20\" y2=\"87\" style=\"stroke: var(--line-s, #d52b1e); stroke-width: 12\"/><line x1=\"180\" y1=\"70\" x2=\"180\" y2=\"46\" style=\"stroke: var(--line-s, #d52b1e); stroke-width: 9\"/><circle cx=\"300\" cy=\"70\" r=\"15\" class=\"ds-interchange\"/><circle cx=\"180\" cy=\"70\" r=\"22\" class=\"ds-selected\"/></svg><button class=\"ds-stop\" style=\"left: 50%; top: 18%\" aria-pressed=\"true\"><span class=\"ds-stop-label\">Airflow (MWAA)</span></button><button class=\"ds-stop\" style=\"left: 83%; top: 85%\" aria-pressed=\"false\"><span class=\"ds-stop-label\">Databricks<small>Interchange</small></span></button></div>",
+      "css": ".ds-map { position: relative; width: 360px; height: 120px; font-family: 'Overpass Variable', 'Overpass', system-ui, -apple-system, 'Segoe UI', sans-serif; color: var(--ink, #161616); } .ds-map svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; } .ds-track { fill: none; stroke-width: 14; stroke-linecap: round; } .ds-interchange { fill: var(--paper, #fff); stroke: var(--ink, #161616); stroke-width: 6; } .ds-selected { fill: none; stroke: var(--ink, #161616); stroke-width: 3; } .ds-stop { position: absolute; transform: translate(-50%, -50%); padding: 0; border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; } .ds-stop-label { display: block; white-space: nowrap; padding: 0.15rem 0.4rem 0.05rem; border-radius: 4px; background: var(--paper, #fff); font-size: 0.95rem; font-weight: 700; line-height: 1.2; } .ds-stop-label small { display: block; font-size: 0.82em; font-weight: 500; color: var(--muted, #565a60); font-variant-numeric: tabular-nums; } .ds-stop:hover .ds-stop-label { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; } .ds-stop[aria-pressed='true'] .ds-stop-label { background: var(--ink, #161616); color: var(--paper, #fff); } .ds-stop:focus-visible { outline: 3px solid var(--line-l, #0a5cc2); outline-offset: 3px; border-radius: 6px; }"
+    },
+    {
+      "name": "Phone Strip Diagram",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "Below 860px each line becomes a vertical strip: bar at each end, ticks for stops, ringed circle for interchanges.",
+      "html": "<section class=\"ds-strip\" style=\"--strip-color: var(--line-m, #f0a500)\"><h3 class=\"ds-strip-name\"><span class=\"ds-bullet ds-bullet-M\" aria-label=\"Migration line\">M</span> Migration line</h3><ol><li><button type=\"button\">SSIS packages</button></li><li><button type=\"button\">SQL Server</button></li><li class=\"is-interchange\"><button type=\"button\" aria-expanded=\"true\">Databricks <span class=\"ds-bullet ds-bullet-sm ds-bullet-L\" aria-label=\"Lakehouse line\">L</span></button></li></ol></section>",
+      "css": ".ds-bullet { display: inline-grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 50%; color: var(--bullet-text, #fff); font-family: 'Overpass Variable', 'Overpass', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 1rem; font-weight: 800; line-height: 1; padding-top: 0.12em; } .ds-bullet-sm { width: 1.35rem; height: 1.35rem; font-size: 0.75rem; } .ds-bullet-lg { width: 2.75rem; height: 2.75rem; font-size: 1.4rem; } .ds-bullet-S { background: var(--line-s, #d52b1e); } .ds-bullet-L { background: var(--line-l, #0a5cc2); } .ds-bullet-M { background: var(--line-m, #f0a500); color: #161616; } .ds-bullet-C { background: var(--line-c, #007f45); } .ds-bullet-D { background: var(--line-d, #7a3f9d); } .ds-bullet-row { display: flex; gap: 0.4rem; align-items: center; } .ds-strip { font-family: 'Overpass Variable', 'Overpass', system-ui, -apple-system, 'Segoe UI', sans-serif; color: var(--ink, #161616); max-width: 22rem; } .ds-strip-name { display: flex; align-items: center; gap: 0.6rem; margin: 0 0 0.5rem; font-size: 1.15rem; font-weight: 800; } .ds-strip ol { list-style: none; margin: 0; padding: 0; } .ds-strip li { position: relative; padding-left: 2.6rem; } .ds-strip li::before { content: ''; position: absolute; left: 0.72rem; top: 0; bottom: 0; width: 9px; background: var(--strip-color); } .ds-strip li:first-child::before { top: 1.4rem; } .ds-strip li:last-child::before { bottom: auto; height: 1.4rem; } .ds-strip li::after { content: ''; position: absolute; left: 1.2rem; top: 1.2rem; width: 0.75rem; height: 7px; background: var(--strip-color); } .ds-strip li:first-child::after, .ds-strip li:last-child::after { left: 0.35rem; width: 1.6rem; } .ds-strip li.is-interchange::after { left: 0.42rem; top: 0.9rem; width: 1.15rem; height: 1.15rem; border-radius: 50%; background: var(--paper, #fff); border: 5px solid var(--ink, #161616); box-sizing: border-box; } .ds-strip button { display: flex; align-items: center; gap: 0.5rem; width: 100%; min-height: 2.9rem; padding: 0.75rem 0 0.5rem; border: 0; background: none; color: inherit; font: inherit; font-weight: 700; text-align: left; cursor: pointer; } .ds-strip button[aria-expanded='true'] { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.2em; } .ds-strip button:focus-visible { outline: 3px solid var(--line-l, #0a5cc2); outline-offset: 3px; border-radius: 6px; }"
+    },
+    {
+      "name": "Site Header",
+      "kind": "nav",
+      "refersTo": "site-header",
+      "description": "Sticky header: name, section links in Legend Grey, circular day/night toggle.",
+      "html": "<header class=\"ds-header\"><a class=\"ds-brand\" href=\"#\">Saynam Sharma</a><nav aria-label=\"Sections\"><a href=\"#\">Map</a><a href=\"#\">Work</a><a href=\"#\">DexFlow</a><a href=\"#\">Skills</a><a href=\"#\">Contact</a></nav><button type=\"button\" class=\"ds-toggle\" aria-label=\"Switch to night map\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z\"/></svg></button></header>",
+      "css": ".ds-header { display: flex; align-items: center; gap: 1.5rem; min-height: 3.75rem; padding: 0 1rem; background: color-mix(in srgb, var(--paper, #fff) 92%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--rule, #dadcdf); font-family: 'Overpass Variable', 'Overpass', system-ui, -apple-system, 'Segoe UI', sans-serif; color: var(--ink, #161616); } .ds-brand { margin-right: auto; font-weight: 800; letter-spacing: -0.01em; color: inherit; text-decoration: none; } .ds-header nav { display: flex; gap: 1.4rem; } .ds-header nav a { color: var(--muted, #565a60); font-weight: 600; font-size: 0.95rem; text-decoration: none; } .ds-header nav a:hover { color: var(--ink, #161616); } .ds-header a:focus-visible, .ds-toggle:focus-visible { outline: 3px solid var(--line-l, #0a5cc2); outline-offset: 3px; border-radius: 6px; } .ds-toggle { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border: 2px solid var(--rule, #dadcdf); border-radius: 50%; background: transparent; color: var(--ink, #161616); cursor: pointer; } .ds-toggle:hover { border-color: var(--ink, #161616); }"
+    },
+    {
+      "name": "Career Strip",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "Green Career line with ringed role stops; the current role is ringed in ink.",
+      "html": "<ol class=\"ds-career\"><li><span class=\"ds-career-title\">Data Engineer II</span><span class=\"ds-muted\">Apr 2025 – present</span></li><li><span class=\"ds-career-title\">Data Engineer</span><span class=\"ds-muted\">Sep 2022 – Mar 2025</span></li></ol>",
+      "css": ".ds-career { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.4rem; position: relative; font-family: 'Overpass Variable', 'Overpass', system-ui, -apple-system, 'Segoe UI', sans-serif; color: var(--ink, #161616); } .ds-career::before { content: ''; position: absolute; left: 0.42rem; top: 0.5rem; bottom: 0.5rem; width: 7px; background: var(--line-c, #007f45); } .ds-career li { position: relative; display: grid; padding-left: 2rem; font-variant-numeric: tabular-nums; } .ds-career li::after { content: ''; position: absolute; left: 0.12rem; top: 0.2rem; width: 1rem; height: 1rem; border-radius: 50%; background: var(--paper, #fff); border: 4px solid var(--line-c, #007f45); box-sizing: border-box; } .ds-career li:first-child::after { border-color: var(--ink, #161616); border-width: 5px; width: 1.15rem; height: 1.15rem; left: 0.05rem; } .ds-career-title { font-weight: 800; font-size: 1.05rem; } .ds-muted { color: var(--muted, #565a60); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Network Map",
+    "overview": "The site is a transit map of one engineer's work. Each body of work is a coloured line, each system it touched is a station, and the career runs underneath as its own line that the others connect to. The visitor reads it the way they read a metro map: name and line first, then a station, then the panel that says what happens there. Everything is drawn in the map's own grammar: thick round-capped tracks, short ticks for ordinary stops, bars across the line at each end, black-ringed white circles where lines meet, and coloured letter bullets that name each line wherever it is mentioned.\n\nThe material is printed map paper. By day it is white paper with near-black ink. After dark it becomes a night map: deep blue-black paper, off-white ink, and each line colour lifted so it holds its identity at the same job. There are no shadows, no gradients on surfaces and no texture; depth comes from heavy ink borders, a solid ink band on the station nameboard, and paper knockouts that sit behind labels where they cross a track. Density is moderate: generous section padding, a single 1200px column, and the map given the full width under the hero.\n\nThe world refuses two things by construction: the developer-portfolio split hero over a grid of project cards, and the dark terminal look. The night map is a map at night, not a console: body text never goes monospace and there is no green-on-black.",
+    "keyCharacteristics": [
+      "Five line colours, each tied to one body of work, named by a letter bullet (S, L, M, C, D).",
+      "One typeface, Overpass (road-signage lineage), with weight doing all the hierarchy.",
+      "Tracks run at 0, 45 and 90 degrees only, on a 1200 x 500 coordinate grid.",
+      "Station grammar: tick for a stop, bar for a line end, black-ringed white circle for an interchange.",
+      "Flat paper and ink; no shadows anywhere.",
+      "One motion: the tracks draw themselves in once, in line order, on load.",
+      "Day map and night map, following the system setting with a manual toggle."
+    ],
+    "rules": [
+      {
+        "name": "The One Line, One Job Rule",
+        "body": "A line colour stands for one body of work, everywhere it appears: on the map, in its bullet, in the phone strip, beside skills in the index, at the head of its work entry. Never use a line colour as decoration or for a different subject. The only interface uses are three system affordances, each fixed to one colour: focus ring in Lakehouse Blue, selection in Migration Amber, caret in Snowflake Red.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ink Is The Interface Rule",
+        "body": "Buttons, the nameboard, the theme toggle, interchange rings and the selection halo are ink on paper. A control is never filled with a line colour.",
+        "section": "colors"
+      },
+      {
+        "name": "The Amber Takes Dark Ink Rule",
+        "body": "Anything set on Migration Amber uses Fixed Ink (#161616) in both day and night maps.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Family Rule",
+        "body": "Overpass carries every word on the page; hierarchy is weight (900 names, 800 titles and bullets, 700 labels and buttons, 600 lead and nav, 400–500 text), never a second display face. Monospace appears only where the content is literally SQL.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Times Rule",
+        "body": "Dates, station sub-lines and the career strip use tabular figures so years and months line up.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Paper Rule",
+        "body": "No shadows, no glows, no lifted cards. If something needs to stand forward, give it ink: a heavier border, an ink band, or an ink fill.",
+        "section": "elevation"
+      },
+      {
+        "name": "The 0/45/90 Rule",
+        "body": "Every track segment is horizontal, vertical or diagonal at 45 degrees. A curve or any other angle breaks the map.",
+        "section": "shapes"
+      },
+      {
+        "name": "The Station Grammar Rule",
+        "body": "On the network map and phone strips, an ordinary stop is a tick, a line end is a bar, and only an interchange is a ringed circle. The career strip and the DexFlow figure draw their stops as line-coloured ringed circles, and keep the ink ring for the current or joining point.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "**Do** give every new body of work its own line, colour pair (day and night) and letter bullet, and use that colour only for it.",
+      "**Do** draw tracks at 0, 45 or 90 degrees with round caps, and mark stops with ticks, ends with bars and interchanges with ink-ringed white circles.",
+      "**Do** set every word in Overpass and make hierarchy with weight; keep monospace for literal SQL identifiers.",
+      "**Do** put text that crosses a track on a paper knockout (a paper chip or a paper stroke halo).",
+      "**Do** define every colour on both maps: `:root` for day, and the night values under `prefers-color-scheme: dark` and `[data-theme='dark']`.",
+      "**Do** keep the one filled ink pill per action group, with outline pills beside it.",
+      "**Do** keep the draw-in the only motion, and remove it under reduced motion.",
+      "**Do** keep the headshot a cut-out on paper with a bottom-only fade."
+    ],
+    "donts": [
+      "**Don't** add box-shadows, glows or lifted cards; give emphasis with ink instead.",
+      "**Don't** use a line colour as decoration, as a button fill, or for a subject that is not its line.",
+      "**Don't** put a light letter on Migration Amber.",
+      "**Don't** draw curved tracks or tracks at any angle other than 0, 45 or 90 degrees.",
+      "**Don't** lay out work as a grid of project cards under a split hero; work belongs on lines.",
+      "**Don't** turn the night map into a terminal: no monospace body text, no green-on-black.",
+      "**Don't** frame or circle-crop the headshot, or fade it at the sides."
+    ]
+  }
+}

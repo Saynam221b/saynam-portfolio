@@ -21,3 +21,9 @@
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# Impeccable runtime files (decision page, screenshots, mocks)
+.impeccable/questions/
+.impeccable/mocks/
+.impeccable/review/
+.impeccable/decision/

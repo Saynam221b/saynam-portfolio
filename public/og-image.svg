@@ -1,28 +1,34 @@
 <svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
-  <rect width="1200" height="630" fill="#eef1f4"/>
-  <text x="80" y="230" font-family="Schibsted Grotesk, Helvetica, Arial, sans-serif" font-size="92" font-weight="800" fill="#142131" letter-spacing="-3">Saynam Sharma</text>
-  <text x="80" y="300" font-family="Schibsted Grotesk, Helvetica, Arial, sans-serif" font-size="40" font-weight="500" fill="#4a5869">Data Engineer, Pune</text>
-  <text x="80" y="400" font-family="Schibsted Grotesk, Helvetica, Arial, sans-serif" font-size="32" fill="#142131">4+ years with Databricks, Airflow, dbt, Snowflake, AWS</text>
-  <text x="80" y="450" font-family="Schibsted Grotesk, Helvetica, Arial, sans-serif" font-size="32" fill="#142131">Databricks Certified Data Engineer Professional</text>
-  <g font-family="JetBrains Mono, Menlo, monospace" font-size="22" fill="#142131">
-    <g transform="translate(80 520)">
-      <rect width="225" height="48" rx="8" fill="#fff" stroke="#cbd4de" stroke-width="2"/>
-      <circle cx="24" cy="24" r="7" fill="#1d7a4c"/><text x="42" y="31">oracle_fusion</text>
-    </g>
-    <line x1="305" y1="544" x2="345" y2="544" stroke="#1d7a4c" stroke-width="3"/>
-    <g transform="translate(345 520)">
-      <rect width="150" height="48" rx="8" fill="#fff" stroke="#cbd4de" stroke-width="2"/>
-      <circle cx="24" cy="24" r="7" fill="#1d7a4c"/><text x="42" y="31">airflow</text>
-    </g>
-    <line x1="495" y1="544" x2="535" y2="544" stroke="#1d7a4c" stroke-width="3"/>
-    <g transform="translate(535 520)">
-      <rect width="110" height="48" rx="8" fill="#fff" stroke="#cbd4de" stroke-width="2"/>
-      <circle cx="24" cy="24" r="7" fill="#1d7a4c"/><text x="42" y="31">dbt</text>
-    </g>
-    <line x1="645" y1="544" x2="685" y2="544" stroke="#1d7a4c" stroke-width="3"/>
-    <g transform="translate(685 520)">
-      <rect width="170" height="48" rx="8" fill="#fff" stroke="#1f56b8" stroke-width="2"/>
-      <circle cx="24" cy="24" r="7" fill="#1d7a4c"/><text x="42" y="31">snowflake</text>
-    </g>
+  <rect width="1200" height="630" fill="#ffffff"/>
+  <g fill="none" stroke-width="22" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M640 120 H1140" stroke="#d52b1e"/>
+    <path d="M560 40 L640 120 L760 240 H1140" stroke="#0a5cc2"/>
+    <path d="M680 320 L760 240" stroke="#f0a500"/>
+    <path d="M80 540 H1140" stroke="#00894b"/>
+  </g>
+  <g fill="#ffffff" stroke-width="7">
+    <circle cx="640" cy="120" r="20" stroke="#161616" stroke-width="9"/>
+    <circle cx="820" cy="120" r="13" stroke="#d52b1e"/>
+    <circle cx="980" cy="120" r="13" stroke="#d52b1e"/>
+    <circle cx="1140" cy="120" r="15" stroke="#d52b1e"/>
+    <circle cx="760" cy="240" r="20" stroke="#161616" stroke-width="9"/>
+    <circle cx="950" cy="240" r="13" stroke="#0a5cc2"/>
+    <circle cx="1140" cy="240" r="15" stroke="#0a5cc2"/>
+    <circle cx="680" cy="320" r="15" stroke="#f0a500"/>
+    <circle cx="80" cy="540" r="15" stroke="#00894b"/>
+    <circle cx="420" cy="540" r="13" stroke="#00894b"/>
+    <circle cx="760" cy="540" r="20" stroke="#161616" stroke-width="9"/>
+    <circle cx="1140" cy="540" r="15" stroke="#00894b"/>
+  </g>
+  <g font-family="Overpass, Helvetica, Arial, sans-serif" fill="#161616">
+    <text x="70" y="200" font-size="92" font-weight="900" letter-spacing="-3">Saynam</text>
+    <text x="70" y="290" font-size="92" font-weight="900" letter-spacing="-3">Sharma</text>
+    <text x="72" y="350" font-size="34" font-weight="700">Data Engineer, Pune</text>
+    <text x="72" y="400" font-size="28" font-weight="500" fill="#565a60">4+ years. Databricks Certified Professional.</text>
+    <text x="842" y="95" font-size="24" font-weight="700">Airflow</text>
+    <text x="1000" y="95" font-size="24" font-weight="700">dbt</text>
+    <text x="1030" y="168" font-size="24" font-weight="700">Snowflake</text>
+    <text x="900" y="285" font-size="24" font-weight="700">Delta Lake</text>
+    <text x="650" y="590" font-size="24" font-weight="700">Data Engineer II, 2025</text>
   </g>
 </svg>
