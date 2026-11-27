@@ -190,7 +190,7 @@ The world refuses two things by construction: the developer-portfolio split hero
 - Tracks run at 0, 45 and 90 degrees only, on a 1200 x 500 coordinate grid.
 - Station grammar: tick for a stop, bar for a line end, black-ringed white circle for an interchange.
 - Flat paper and ink; no shadows anywhere.
-- One motion: the tracks draw themselves in once, in line order, on load.
+- Motion: the tracks draw themselves in once, in line order, on load; then the network runs: train cars loop along each line and stations flash as they pass.
 - Day map and night map, following the system setting with a manual toggle.
 
 ## Colors
@@ -240,6 +240,7 @@ Each line colour has exactly one job. Day and night values are paired tokens.
 - **Body** (400, 1.0625rem, 1.55): all running text. Lines are held to 52ch in the hero intro and contact lead, 60–70ch in work and DexFlow lists.
 - **Label** (700, fluid `clamp(0.78rem, 1.05vw, 0.95rem)`, 1.2): station names on the map. Their sub-line drops to 500 weight at 0.82em in Legend Grey. Buttons are 700 at body size.
 - **Caption** (600, 0.875rem): the legend; plain `small` captions sit at 0.875rem regular in Legend Grey.
+- **Departure readout** (Caption, tabular numerals): the live "Next batch in N s" countdown in the nameboard band, updated by the traffic clock.
 - **Bullet** (800, line-height 1, 0.75 / 1 / 1.4rem for sm / md / lg): the line letter, nudged down 0.12em because Overpass sits high in its box.
 - **Mono** (15px in the 420 x 300 figure grid): table and CTE names on the DexFlow figure, haloed in paper.
 
@@ -321,7 +322,11 @@ A sticky header: the name in 800 weight at left, section links in 600 Legend Gre
 A small purple branch diagram: two source stops merging at an ink-ringed interchange (the CTE) and running on to the output, with table names in monospace on a paper halo and a muted caption saying it is an illustration.
 
 ### Motion
-One load motion: each track draws itself in over 0.9s on `cubic-bezier(0.16, 1, 0.3, 1)`, staggered 0.15s per line in line order (S, L, M, C, D). Under `prefers-reduced-motion: reduce` the draw-in is removed, all transitions are disabled and smooth scrolling is turned off. Nothing else animates.
+Load: each track draws itself in over 0.9s on `cubic-bezier(0.16, 1, 0.3, 1)`, staggered 0.15s per line in line order (S, L, M, C, D).
+
+Running network (`src/components/useTraffic.js`): after 1.3s one shared requestAnimationFrame clock moves train cars along every line. Data lines carry paper cars with an ink outline (S 3 cars, L 3, M 2, D 1) at constant speed, fading in and out at the line ends. The Career line carries one solid-ink car that stops at each milestone and starts over. A station's tick (or interchange fill) turns ink for 0.42s as a car passes. The nameboard band shows a live "Next batch in N s" readout for the selected station. Phone strips run one car per line on the same clock. The clock pauses when the map is off-screen or the tab is hidden.
+
+Under `prefers-reduced-motion: reduce` the draw-in and the trains are removed, all transitions are disabled and smooth scrolling is turned off.
 
 ## Do's and Don'ts
 
@@ -332,7 +337,7 @@ One load motion: each track draws itself in over 0.9s on `cubic-bezier(0.16, 1, 
 - **Do** put text that crosses a track on a paper knockout (a paper chip or a paper stroke halo).
 - **Do** define every colour on both maps: `:root` for day, and the night values under `prefers-color-scheme: dark` and `[data-theme='dark']`.
 - **Do** keep the one filled ink pill per action group, with outline pills beside it.
-- **Do** keep the draw-in the only motion, and remove it under reduced motion.
+- **Do** keep motion to the draw-in plus the running trains on one shared clock, and remove both under reduced motion.
 - **Do** keep the headshot a cut-out on paper with a bottom-only fade.
 
 ### Don't:
