@@ -20,21 +20,22 @@ export const person = {
 
 // ---- The map -------------------------------------------------------------
 // Coordinates live in a 1200 x 500 grid. Lines only run at 0, 45 and 90 degrees.
+// traffic: looping batches per line (count + speed in map units/s), or a train that dwells at each stop.
 // tick: how an ordinary station is drawn ('up' / 'down' ticks, 'bar' or 'bar-d' for line ends).
 
 const DEXFLOW_URL = 'https://dex-floww.vercel.app/';
 
 export const lines = [
   { id: 'S', name: 'Snowflake line', project: 'Oracle Fusion to Snowflake ETL platform', color: 'var(--line-s)', path: 'M250 130 H1000',
-    stops: ['fusion', 's3', 'airflow', 'dbt', 'snowflake'] },
+    stops: ['fusion', 's3', 'airflow', 'dbt', 'snowflake'], traffic: { count: 3, speed: 150 } },
   { id: 'L', name: 'Lakehouse line', project: 'Databricks lakehouse pipelines', color: 'var(--line-l)', path: 'M150 30 L250 130 L370 250 H840',
-    stops: ['dbcs', 'fusion', 'databricks', 'merge', 'facts'] },
+    stops: ['dbcs', 'fusion', 'databricks', 'merge', 'facts'], traffic: { count: 3, speed: 125 } },
   { id: 'M', name: 'Migration line', project: 'Clinical trials data platform', color: 'var(--line-m)', path: 'M110 350 H270 L370 250',
-    stops: ['ssis', 'sqlserver', 'databricks'] },
+    stops: ['ssis', 'sqlserver', 'databricks'], traffic: { count: 2, speed: 100 } },
   { id: 'C', name: 'Career line', project: 'Career', color: 'var(--line-c)', path: 'M110 440 H1000',
-    stops: ['degree', 'de1', 'de2', 'next'] },
+    stops: ['degree', 'de1', 'de2', 'next'], traffic: { dwell: 1.1, speed: 190 } },
   { id: 'D', name: 'DexFlow branch', project: 'DexFlow', color: 'var(--line-d)', path: 'M660 440 L760 340 H900',
-    stops: ['de2', 'dexflow'] },
+    stops: ['de2', 'dexflow'], traffic: { count: 1, speed: 70 } },
 ];
 
 export const stations = [
