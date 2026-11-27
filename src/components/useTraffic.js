@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 
 // One shared clock drives every train on the page, on the desktop map and on the phone
 // line diagrams. It writes transforms straight to the DOM (no React re-render per frame),
-// pauses while the map is off-screen or the tab is hidden, and never starts when the
+// holds still while the map is off-screen or the tab is hidden, and never starts when the
 // visitor prefers reduced motion.
 
 const START_DELAY = 1.3; // seconds: let the lines finish drawing in first
@@ -109,17 +109,25 @@ export default function useTraffic(rootRef, lines, stations, selectedRef) {
     strips.forEach(st => ro.observe(st.track));
 
     // ---- The clock --------------------------------------------------------
+    // The clock only advances while the map is on screen. Browsers already stop
+    // requestAnimationFrame in background tabs, and each step is capped, so the trains
+    // resume where they were instead of jumping ahead.
     let raf = 0;
-    let running = false;
-    let started = performance.now();
-    let pausedAt = 0;
+    let clock = 0;
+    let last = performance.now();
 
     const light = (stops, pos, now) => {
       stops.forEach(s => { if (Math.abs(s.pos - pos) < 7) lit.set(s.id, now); });
     };
 
     const frame = now => {
-      const time = (now - started) / 1000 - START_DELAY;
+      raf = requestAnimationFrame(frame);
+      const step = Math.min(now - last, 100);
+      last = now;
+      const box = root.getBoundingClientRect();
+      if (box.bottom < 0 || box.top > window.innerHeight) return; // off screen: hold still
+      clock += step;
+      const time = clock / 1000 - START_DELAY;
 
       if (network.offsetParent !== null) {
         netLines.forEach(({ line, path, length, stops, trains, plan }) => {
@@ -175,38 +183,13 @@ export default function useTraffic(rootRef, lines, stations, selectedRef) {
         const on = now - (lit.get(id) || -1e9) < FLASH_MS;
         els.forEach(el => { if (el.classList.contains('lit') !== on) el.classList.toggle('lit', on); });
       });
-
-      raf = requestAnimationFrame(frame);
     };
 
-    const start = () => {
-      if (running) return;
-      running = true;
-      if (pausedAt) started += performance.now() - pausedAt; // resume where it stopped
-      raf = requestAnimationFrame(frame);
-    };
-    const stop = () => {
-      if (!running) return;
-      running = false;
-      pausedAt = performance.now();
-      cancelAnimationFrame(raf);
-    };
-
-    let onScreen = true;
-    const io = new IntersectionObserver(([entry]) => {
-      onScreen = entry.isIntersecting;
-      if (onScreen && !document.hidden) start(); else stop();
-    });
-    io.observe(root);
-    const onVisibility = () => (document.hidden || !onScreen ? stop() : start());
-    document.addEventListener('visibilitychange', onVisibility);
-    start();
+    raf = requestAnimationFrame(frame);
 
     return () => {
-      stop();
-      io.disconnect();
+      cancelAnimationFrame(raf);
       ro.disconnect();
-      document.removeEventListener('visibilitychange', onVisibility);
     };
   }, [rootRef, lines, stations, selectedRef]);
 }
