@@ -1,0 +1,8 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Must match the Worker's name in the Cloudflare dashboard, or builds fail.
+  "name": "saynam-portfolio",
+  "compatibility_date": "2026-12-18",
+  // Static site only: Cloudflare serves the Vite build directly, no Worker script.
+  "assets": { "directory": "./dist" }
+}

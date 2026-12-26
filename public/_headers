@@ -1,0 +1,4 @@
+# Vite puts a content hash in these file names, so browsers can keep them for a year.
+/assets/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31556952, immutable
