@@ -2,8 +2,8 @@ import { useEffect } from 'react';
 import { polyline, pointAt, project } from './track';
 import { setFlaps } from './flap';
 
-// One shared clock drives everything that moves on the map: the cars on the desktop map, the
-// cars on the phone line diagrams, the departure board, and any express a visitor sends with
+// One shared clock drives everything that moves on the map: the cars on whichever map is showing
+// (desktop or phone), the departure board, and any express a visitor sends with
 // Rerun. It writes straight to the DOM (no React render per frame), holds still while the map
 // is off-screen, stops when the visitor pauses it, and under reduced motion fills the board once
 // and never moves.
@@ -140,62 +140,36 @@ export default function useTraffic(rootRef, { lines, stations, selectedRef, paus
     const onNarrowChange = e => { narrow = e.matches; };
     narrowMq.addEventListener('change', onNarrowChange);
 
-    // ---- Desktop network -----------------------------------------------------
-    const netLines = lines.map(line => {
-      const poly = polyline(line.path);
-      const stops = line.stops
-        .map(id => ({ id, pos: project(poly, byId[id].x, byId[id].y) }))
-        .sort((a, b) => a.pos - b.pos);
-      return {
-        line,
-        poly,
-        length: poly.length,
-        stops,
-        trains: [...root.querySelectorAll(`.packet[data-line="${line.id}"]`)],
-        express: root.querySelector(`.express[data-line="${line.id}"]`),
-        plan: line.traffic.dwell ? buildDwell(stops.map(s => s.pos), line.traffic.speed, line.traffic.dwell) : null,
-      };
-    });
-    const netById = Object.fromEntries(netLines.map(n => [n.line.id, n]));
-
-    // ---- Phone line diagrams -------------------------------------------------
-    const strips = [...root.querySelectorAll('.strip[data-line]')].map(el => ({
-      line: lines.find(l => l.id === el.dataset.line),
-      el,
-      track: el.querySelector('.strip-track'),
-      train: el.querySelector('.strip-train'),
-      express: el.querySelector('.strip-express'),
-      stops: [],
-      plan: null,
-      length: 0,
-      y0: 0,
-    }));
-    const stripById = Object.fromEntries(strips.map(s => [s.line.id, s]));
-    const stripSpeed = line => 70 + line.traffic.speed * 0.25; // px/s
-
-    const measureStrips = () => {
-      strips.forEach(st => {
-        const items = [...st.el.querySelectorAll('li[data-stop]')];
-        if (!items.length) return;
-        const ys = items.map(li => li.offsetTop + 23); // the tick sits ~23px below the top of each stop
-        st.y0 = ys[0];
-        st.length = ys[ys.length - 1] - ys[0];
-        st.stops = items.map((li, i) => ({ id: li.dataset.stop, pos: ys[i] - st.y0 }));
-        st.plan = st.line.traffic.dwell ? buildDwell(st.stops.map(s => s.pos), 110, st.line.traffic.dwell) : null;
+    // ---- The two maps: same lines and stops, drawn on different grids ---------
+    const buildNet = (el, geometry, xy) => {
+      const list = lines.map(line => {
+        const { path, traffic } = geometry(line);
+        const poly = polyline(path);
+        const stops = line.stops
+          .map(id => ({ id, pos: project(poly, ...xy(byId[id])) }))
+          .sort((a, b) => a.pos - b.pos);
+        return {
+          line,
+          poly,
+          traffic,
+          length: poly.length,
+          stops,
+          trains: [...el.querySelectorAll(`.packet[data-line="${line.id}"]`)],
+          express: el.querySelector(`.express[data-line="${line.id}"]`),
+          plan: traffic.dwell ? buildDwell(stops.map(s => s.pos), traffic.speed, traffic.dwell) : null,
+        };
       });
+      return { list, byId: Object.fromEntries(list.map(n => [n.line.id, n])) };
     };
-    measureStrips();
-    const ro = new ResizeObserver(measureStrips);
-    strips.forEach(st => ro.observe(st.track));
-    const onPhoneChange = e => { phone = e.matches; measureStrips(); };
+    const desk = buildNet(root.querySelector('[data-net="desk"]'), l => l, s => [s.x, s.y]);
+    const upright = buildNet(root.querySelector('[data-net="phone"]'), l => l.phone, s => s.phone);
+    let net = phone ? upright : desk;
+    const onPhoneChange = e => { phone = e.matches; net = phone ? upright : desk; };
     phoneMq.addEventListener('change', onPhoneChange);
 
     const etaFor = (id, time) => {
-      const st = stripById[id];
-      if (phone && st?.length) return st.plan ? '' : departure(st.length, 1, stripSpeed(st.line), time);
-      // Desktop, or a phone line that is folded away (nothing to measure): use the map's own timing.
-      const net = netById[id];
-      return net && !net.plan ? departure(net.length, net.trains.length, net.line.traffic.speed, time) : '';
+      const { plan, length, trains, traffic } = net.byId[id];
+      return plan ? '' : departure(length, trains.length, traffic.speed, time);
     };
 
     // The board flips in the first time it scrolls into view.
@@ -212,15 +186,15 @@ export default function useTraffic(rootRef, { lines, stations, selectedRef, paus
     const runs = new Map(); // line id -> { elapsed, duration, passed, stage, landedAt, waiters }
     controlRef.current = {
       rerun: id => new Promise(resolve => {
-        const net = netById[id];
-        if (!net?.line.board?.rerun) { resolve(); return; }
+        const on = net.byId[id];
+        if (!on?.line.board?.rerun) { resolve(); return; }
         const current = runs.get(id);
         if (current && current.landedAt == null) { current.waiters.push(resolve); return; }
         runs.set(id, {
           elapsed: 0,
-          duration: net.length / (net.line.traffic.speed * EXPRESS),
+          duration: on.length / (on.traffic.speed * EXPRESS),
           passed: 0,
-          stage: byId[net.stops[0].id].name,
+          stage: byId[on.stops[0].id].name,
           landedAt: null,
           waiters: [resolve],
         });
@@ -257,11 +231,11 @@ export default function useTraffic(rootRef, { lines, stations, selectedRef, paus
       const time = clock / 1000 - START_DELAY;
 
       // Looping cars stay exactly where they are while paused.
-      if (!paused && !phone) {
-        netLines.forEach(({ line, poly, length, stops, trains, plan }) => {
+      if (!paused) {
+        net.list.forEach(({ poly, length, stops, trains, traffic, plan }) => {
           const states = time < 0
             ? trains.map(() => ({ pos: 0, opacity: 0 }))
-            : plan ? dwellAt(plan, time) : flowAt(length, trains.length, line.traffic.speed, time);
+            : plan ? dwellAt(plan, time) : flowAt(length, trains.length, traffic.speed, time);
           trains.forEach((el, i) => {
             const { pos, opacity } = states[i];
             placeCar(el, poly, pos, opacity);
@@ -269,30 +243,15 @@ export default function useTraffic(rootRef, { lines, stations, selectedRef, paus
           });
         });
       }
-      if (!paused && phone) {
-        strips.forEach(st => {
-          if (!st.length) return;
-          const [{ pos, opacity }] = time < 0
-            ? [{ pos: 0, opacity: 0 }]
-            : st.plan ? dwellAt(st.plan, time) : flowAt(st.length, 1, stripSpeed(st.line), time);
-          st.train.style.transform = `translateY(${(st.y0 + pos).toFixed(1)}px)`;
-          st.train.style.opacity = opacity.toFixed(2);
-          if (opacity > 0.5) light(st.stops, pos, now);
-        });
-      }
 
       // Expresses run even while paused: the visitor asked for this one.
       runs.forEach((run, id) => {
         run.elapsed += step / 1000;
-        const net = netById[id];
-        const st = stripById[id];
-        const onStrip = phone && st && st.length > 0;
+        const on = net.byId[id];
         const p = Math.min(1, run.elapsed / run.duration);
-        const e = ease(p);
-        const stops = onStrip ? st.stops : net.stops;
-        const pos = e * (onStrip ? st.length : net.length);
-        while (run.passed < stops.length && stops[run.passed].pos <= pos + 2) {
-          const s = stops[run.passed];
+        const pos = ease(p) * on.length;
+        while (run.passed < on.stops.length && on.stops[run.passed].pos <= pos + 2) {
+          const s = on.stops[run.passed];
           run.stage = byId[s.id].name;
           lit.set(s.id, now);
           run.passed += 1;
@@ -303,36 +262,30 @@ export default function useTraffic(rootRef, { lines, stations, selectedRef, paus
           run.waiters = [];
         }
         const since = run.landedAt == null ? 0 : run.elapsed - run.landedAt;
-        const opacity = run.landedAt == null ? clamp01(run.elapsed / 0.2) : clamp01(1 - since / 0.4);
-        if (!onStrip && net.express) placeCar(net.express, net.poly, e * net.length, opacity);
-        if (onStrip && st.express) {
-          st.express.style.transform = `translateY(${(st.y0 + pos).toFixed(1)}px)`;
-          st.express.style.opacity = opacity.toFixed(2);
-        }
+        placeCar(on.express, on.poly, pos, run.landedAt == null ? clamp01(run.elapsed / 0.2) : clamp01(1 - since / 0.4));
         if (since > HOLD) {
           runs.delete(id);
-          if (net.express) net.express.setAttribute('opacity', '0');
-          if (st?.express) st.express.style.opacity = '0';
+          [desk, upright].forEach(n => n.byId[id].express.setAttribute('opacity', '0'));
         }
       });
 
       // Live readout in the nameboard: time until the next batch reaches the selected station.
       const etaEl = root.querySelector('[data-eta]');
-      if (etaEl && !phone) {
+      if (etaEl) {
         let text = '';
         if (paused) text = 'Paused';
         else if (time >= 0) {
           const id = selectedRef.current;
           let best = Infinity;
-          netLines.forEach(({ line, length, stops }) => {
-            if (line.traffic.dwell) return;
+          net.list.forEach(({ length, stops, trains, traffic }) => {
+            if (traffic.dwell) return;
             const stop = stops.find(s => s.id === id);
             if (!stop) return;
             const cycle = length * 1.3;
-            const n = line.traffic.count;
+            const n = trains.length;
             for (let k = 0; k < n; k++) {
-              const pos = mod(time * line.traffic.speed + (k * cycle) / n, cycle);
-              best = Math.min(best, mod(stop.pos - pos, cycle) / line.traffic.speed);
+              const pos = mod(time * traffic.speed + (k * cycle) / n, cycle);
+              best = Math.min(best, mod(stop.pos - pos, cycle) / traffic.speed);
             }
           });
           text = best === Infinity ? '' : best < 0.6 ? 'Batch arriving' : `Next batch in ${Math.ceil(best)} s`;
@@ -388,7 +341,6 @@ export default function useTraffic(rootRef, { lines, stations, selectedRef, paus
 
     return () => {
       cancelAnimationFrame(raf);
-      ro.disconnect();
       if (io) io.disconnect();
       phoneMq.removeEventListener('change', onPhoneChange);
       narrowMq.removeEventListener('change', onNarrowChange);

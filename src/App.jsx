@@ -143,36 +143,35 @@ function LineGuide({ p }) {
   const [open, setOpen] = useState(false);
   const listId = `points-${p.line}`;
   return (
-    <article className={`line-guide line-guide-${p.line}`}>
-      <header>
-        <Bullet id={p.line} size="lg" />
-        <div>
-          <h3>{line.project}</h3>
-          <p className="line-guide-meta">{line.name}. {p.stack.join(', ')}</p>
-        </div>
-      </header>
-      <ul className="figures" aria-label={`${line.project}: results`}>
-        {p.figures.map(f => (
-          <li key={f.label}><strong>{f.value}</strong> <span>{f.label}</span></li>
-        ))}
-      </ul>
-      <ul id={listId} className={`points${open ? ' is-open' : ''}`}>
-        {p.points.map(pt => <li key={pt}>{pt}</li>)}
-      </ul>
-      <div className="line-guide-actions">
-        {p.points.length > 1 && (
-          <button
-            type="button"
-            className="text-btn points-toggle"
-            aria-expanded={open}
-            aria-controls={listId}
-            onClick={() => setOpen(o => !o)}
-          >
-            {open ? 'Show fewer points' : `Show all ${p.points.length} points`}
-          </button>
-        )}
+    <article className={`ride ride-${p.line}`}>
+      <div className="ride-head">
+        <header>
+          <Bullet id={p.line} size="lg" />
+          <div>
+            <h3>{line.project}</h3>
+            <p className="muted">{p.stack.join(', ')}</p>
+          </div>
+        </header>
+        <ul className="ride-figures" aria-label={`${line.project}: results`}>
+          {p.figures.map(f => (
+            <li key={f.label}><strong>{f.value}</strong> <span>{f.label}</span></li>
+          ))}
+        </ul>
         <button type="button" className="text-btn" onClick={() => showOnMap({ lines: [p.line] })}>
           <FiMap aria-hidden="true" /> See it on the map
+        </button>
+      </div>
+      <div>
+        <ol id={listId} className={`ride-stops${open ? ' is-open' : ''}`}>
+          {p.points.map(pt => (
+            <li key={pt.stop}>
+              <h4>{pt.stop}</h4>
+              <p>{pt.text}</p>
+            </li>
+          ))}
+        </ol>
+        <button type="button" className="text-btn points-toggle" aria-expanded={open} aria-controls={listId} onClick={() => setOpen(o => !o)}>
+          {open ? 'Show fewer stops' : `Show all ${p.points.length} stops`}
         </button>
       </div>
     </article>
@@ -184,23 +183,18 @@ function Work() {
     <section className="section" id="work" aria-labelledby="work-title">
       <div className="wrap">
         <h2 id="work-title">What runs on each line</h2>
-        <div className="work-grid">
-          <aside className="career">
+        <div className="career-bar">
+          <div>
             <h3>{experience.company}</h3>
             <p className="muted">{experience.where}</p>
-            <ol className="career-strip" aria-label="Roles, most recent first">
-              {experience.roles.map(r => (
-                <li key={r.title}>
-                  <span className="career-title">{r.title}</span>
-                  <span className="muted">{r.dates}</span>
-                </li>
-              ))}
-            </ol>
-          </aside>
-          <div className="line-guides">
-            {experience.projects.map(p => <LineGuide key={p.line} p={p} />)}
           </div>
+          <ol aria-label="Roles, oldest first">
+            {[...experience.roles].reverse().map(r => (
+              <li key={r.title}><strong>{r.title}</strong> <span className="muted">{r.dates}</span></li>
+            ))}
+          </ol>
         </div>
+        {experience.projects.map(p => <LineGuide key={p.line} p={p} />)}
       </div>
     </section>
   );
@@ -208,15 +202,13 @@ function Work() {
 
 function DexFlow() {
   return (
-    <section className="section" id="dexflow" aria-labelledby="dexflow-title">
-      <div className="wrap dexflow">
-        <div className="dexflow-copy">
-          <h2 id="dexflow-title"><span className="bullet bullet-lg bullet-D" aria-hidden="true">D</span> {project.name}, my side project</h2>
-          <p className="dexflow-summary">{project.summary}</p>
-          <ul>
-            {project.points.map(pt => <li key={pt}>{pt}</li>)}
-          </ul>
-          <p className="muted small">{project.stack.join(', ')}</p>
+    <section className="section dex-band" id="dexflow" aria-labelledby="dexflow-title">
+      <div className="wrap">
+        <div className="dex-top">
+          <div>
+            <h2 id="dexflow-title"><Bullet id="D" size="lg" decorative /> {project.name}, my side project</h2>
+            <p className="dex-summary">{project.summary}</p>
+          </div>
           <div className="row-actions">
             <a className="pill pill-solid" href={project.live} target="_blank" rel="noopener noreferrer">
               <FiExternalLink aria-hidden="true" /> Try DexFlow
@@ -226,10 +218,13 @@ function DexFlow() {
             </a>
           </div>
         </div>
-        <figure className="dexflow-shot">
-          <img src={project.shot.src} alt={project.shot.alt} width={project.shot.width} height={project.shot.height} loading="lazy" />
-          <figcaption className="muted small">{project.shot.caption}</figcaption>
-        </figure>
+        <picture>
+          <source media="(max-width: 720px)" srcSet={project.shot.close.src} width={project.shot.close.width} height={project.shot.close.height} />
+          <img className="dex-shot" src={project.shot.wide.src} alt={project.shot.alt} width={project.shot.wide.width} height={project.shot.wide.height} loading="lazy" />
+        </picture>
+        <ul className="dex-points">
+          {project.points.map(pt => <li key={pt}>{pt}</li>)}
+        </ul>
       </div>
     </section>
   );
@@ -241,27 +236,31 @@ function Index() {
       <div className="wrap">
         <h2 id="index-title">Skills index</h2>
         <p className="muted index-lead">Every tool I use, with the lines it runs on. Pick one to see where it runs on the map.</p>
-        <div className="index-grid">
-          <ul className="skill-index">
-            {skillIndex.map(s => (
-              <li key={s.name}>
-                <button type="button" className="skill-row" onClick={() => showOnMap({ station: s.station, lines: s.lines })}>
-                  <span className="skill-name">{s.name}</span>
-                  <span className="leader" aria-hidden="true" />
-                  <span className="skill-lines">{s.lines.map(id => <Bullet key={id} id={id} size="sm" />)}</span>
-                  <span className="visually-hidden">, show on the map</span>
-                </button>
-              </li>
-            ))}
-          </ul>
-          <div className="index-side">
-            <h3>Practices</h3>
-            <ul className="plain-list is-short">{practices.map(p => <li key={p}>{p}</li>)}</ul>
-            <h3>Certifications</h3>
-            <ul className="plain-list">{certifications.map(c => <li key={c}>{c}</li>)}</ul>
+        <ul className="skill-index">
+          {skillIndex.map(s => (
+            <li key={s.name}>
+              <button type="button" className="skill-row" onClick={() => showOnMap({ station: s.station, lines: s.lines })}>
+                <span className="skill-name">{s.name}</span>
+                <span className="leader" aria-hidden="true" />
+                <span className="skill-lines">{s.lines.map(id => <Bullet key={id} id={id} size="sm" />)}</span>
+                <span className="visually-hidden">, show on the map</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+        <div className="credentials">
+          <div className="cert">
+            <h3>{certifications.issuer}</h3>
+            <ul>{certifications.names.map(c => <li key={c}>{c}</li>)}</ul>
+          </div>
+          <div>
             <h3>Education</h3>
             <p>{education.degree}</p>
             <p className="muted">{education.school}, {education.year}</p>
+          </div>
+          <div>
+            <h3>Practices</h3>
+            <p>{practices}</p>
           </div>
         </div>
       </div>
