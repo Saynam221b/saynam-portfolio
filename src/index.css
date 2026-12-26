@@ -758,7 +758,7 @@ a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 2px
 
 /* ---- Sections ------------------------------------------------------- */
 
-.section { padding-block: clamp(3.5rem, 8vw, 6rem); border-top: 1px solid var(--rule); }
+.section { --pad: clamp(3.5rem, 8vw, 6rem); padding-block: var(--pad); border-top: 1px solid var(--rule); }
 
 .section h2 {
   display: flex;
@@ -966,7 +966,7 @@ a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 2px
 
 /* Phones: tighter sections, and the short side lists run on as text */
 @media (max-width: 560px) {
-  .section { padding-block: 2.75rem; }
+  .section { --pad: 2.75rem; }
   .index-side .plain-list.is-short { display: block; padding: 0; list-style: none; }
   .plain-list.is-short li { display: inline; }
   .plain-list.is-short li:not(:last-child)::after { content: ', '; }
@@ -981,7 +981,7 @@ a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 2px
   content: '';
   position: absolute;
   left: 50%;
-  top: -6rem;
+  top: calc(-1 * var(--pad)); /* from the section's top edge */
   bottom: 1.3rem;
   width: 10px;
   transform: translateX(-50%);
