@@ -191,10 +191,9 @@ export default function useTraffic(rootRef, { lines, stations, selectedRef, paus
     phoneMq.addEventListener('change', onPhoneChange);
 
     const etaFor = (id, time) => {
-      if (phone) {
-        const st = stripById[id];
-        return st?.length && !st.plan ? departure(st.length, 1, stripSpeed(st.line), time) : '';
-      }
+      const st = stripById[id];
+      if (phone && st?.length) return st.plan ? '' : departure(st.length, 1, stripSpeed(st.line), time);
+      // Desktop, or a phone line that is folded away (nothing to measure): use the map's own timing.
       const net = netById[id];
       return net && !net.plan ? departure(net.length, net.trains.length, net.line.traffic.speed, time) : '';
     };

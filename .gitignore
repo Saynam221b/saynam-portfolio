@@ -31,3 +31,7 @@ yarn-error.log*
 
 # Cloudflare local state
 .wrangler/
+
+# Local planning notes, kept out of the public repo
+PRODUCT.md
+.superpowers/

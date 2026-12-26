@@ -14,7 +14,7 @@ export const person = {
   facts: ['4+ years in data engineering', 'Databricks Certified Data Engineer Professional', 'Cut Spark runtimes 45–60%'],
   intro: 'I build batch pipelines on Databricks, Airflow, dbt and Snowflake that can be rerun or backfilled without breaking a single report.',
   mapHint: 'Pick any station on the map to see what I built there. The moving cars are data batches.',
-  stripHint: 'Tap any stop below to see what I built there. The moving cars are data batches.',
+  stripHint: 'Open a line, then tap any stop to see what I built there. The moving cars are data batches.',
   availability: 'Open to data engineering roles, remote or in Pune / Delhi NCR.',
 };
 
@@ -41,11 +41,11 @@ export const lines = [
   { id: 'M', name: 'Migration line', project: 'Clinical trials data platform', color: 'var(--line-m)', path: 'M110 350 H270 L370 250',
     stops: ['ssis', 'sqlserver', 'databricks'], traffic: { count: 2, speed: 100 },
     board: { to: 'Databricks', highlights: ['30+ SSIS packages', '10+ workflows migrated', 'Clinical trials data'] } },
-  { id: 'C', name: 'Career line', project: 'Career', color: 'var(--line-c)', path: 'M110 440 H1000',
+  { id: 'C', name: 'Career line', project: 'Career', stripNote: 'Degree, roles and the next stop', color: 'var(--line-c)', path: 'M110 440 H1000',
     stops: ['degree', 'de1', 'de2', 'next'], traffic: { dwell: 1.1, speed: 190 },
     board: { to: 'Your team', highlights: ['Data Engineer II', 'Promoted Apr 2025', '4+ years in data', 'Remote, Pune or NCR'], status: 'Boarding',
       action: { label: 'Get in touch', href: '#contact' } } },
-  { id: 'D', name: 'DexFlow branch', project: 'DexFlow', color: 'var(--line-d)', path: 'M660 440 L760 340 H900',
+  { id: 'D', name: 'DexFlow branch', project: 'DexFlow', stripNote: 'My SQL lineage side project', color: 'var(--line-d)', path: 'M660 440 L760 340 H900',
     stops: ['de2', 'dexflow'], traffic: { count: 1, speed: 70 },
     board: { to: 'DexFlow', highlights: ['Paste SQL, see lineage', 'Lineage as a graph', 'Export PNG or SVG'], status: 'Live',
       action: { label: 'Open DexFlow', href: DEXFLOW_DEMO_URL, external: true } } },
@@ -161,6 +161,14 @@ export const project = {
   stack: ['React', 'React Flow', 'node-sql-parser', 'Groq'],
   live: DEXFLOW_DEMO_URL,
   source: 'https://github.com/Saynam221b/dex-floww',
+  // A capture of the live app, zoomed in on a sample query
+  shot: {
+    src: '/dexflow.webp',
+    width: 1396,
+    height: 660,
+    alt: 'Screenshot of DexFlow: a query’s “monthly” CTE drawn as three connected steps, FROM orders, GROUP BY customer_id and SELECT, each with a short explanation.',
+    caption: 'DexFlow on a sample query, following one CTE from its source table to its output.',
+  },
 };
 
 // Map index: each tool, the lines it runs on, and the station that shows it best (if one does).

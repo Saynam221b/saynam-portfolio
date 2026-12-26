@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
+import { FiChevronDown } from 'react-icons/fi';
 import { lines, stations, person } from '../data/profile';
 import Bullet from './Bullet';
 import DepartureBoard from './DepartureBoard';
@@ -76,10 +78,11 @@ function Nameboard({ station }) {
 // car stops at each milestone; Rerun sends an express down a line.
 export default function MetroMap() {
   const [selectedId, setSelectedId] = useState('databricks');
-  const [paused, setPaused] = useState(readPaused);
+  const [paused, setPaused] = useState(false);
   const [hoverLine, setHoverLine] = useState(null);
   const [runLine, setRunLine] = useState(null);
   const [shown, setShown] = useState(null);
+  const [openLines, setOpenLines] = useState([lines[0].id]); // phones: which line diagrams are unfolded
   const selected = byId[selectedId];
   const rootRef = useRef(null);
   const selectedRef = useRef(selectedId);
@@ -87,6 +90,8 @@ export default function MetroMap() {
   const pausedRef = useRef(paused);
   pausedRef.current = paused;
   const controlRef = useRef(null);
+  // After mount, not in useState: the page is pre-rendered without storage.
+  useEffect(() => { if (readPaused()) setPaused(true); }, []);
   useTraffic(rootRef, { lines, stations, selectedRef, pausedRef, controlRef });
 
   // Pick out one line (board hover, a running express) or a few (a skill), dimming the rest.
@@ -109,7 +114,11 @@ export default function MetroMap() {
     });
   }, []);
 
+  const openLine = id => setOpenLines(open => (open.includes(id) ? open : [...open, id]));
+  const toggleLine = id => setOpenLines(open => (open.includes(id) ? open.filter(x => x !== id) : [...open, id]));
+
   const rerun = useCallback(async id => {
+    openLine(id); // so the express is visible on phones too
     setRunLine(id);
     await controlRef.current?.rerun(id);
     setRunLine(current => (current === id ? null : current));
@@ -120,17 +129,22 @@ export default function MetroMap() {
     let timer = 0;
     const onShow = e => {
       const { station, lines: ls } = e.detail || {};
-      if (station && byId[station]) setSelectedId(station);
       const picked = ls?.length ? ls : station ? byId[station]?.lines : null;
-      setShown(picked || null);
+      const strip = station ? picked?.find(id => byId[station]?.lines.includes(id)) : picked?.[0];
+      // Rendered at once, so the phone diagram is unfolded before we scroll to it.
+      flushSync(() => {
+        if (station && byId[station]) setSelectedId(station);
+        setShown(picked || null);
+        if (strip) openLine(strip);
+      });
       clearTimeout(timer);
       timer = setTimeout(() => setShown(null), SHOW_MS);
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const phone = window.matchMedia('(max-width: 860px)').matches;
       const root = rootRef.current;
       const target = phone
-        ? (station && root?.querySelector(`.strip li[data-stop="${station}"]`))
-          || (picked && root?.querySelector(`.strip[data-line="${picked[0]}"]`))
+        ? (station && root?.querySelector(`.strip[data-line="${strip}"] li[data-stop="${station}"]`))
+          || (strip && root?.querySelector(`.strip[data-line="${strip}"]`))
         : document.getElementById('map');
       target?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: phone ? 'center' : 'start' });
     };
@@ -212,8 +226,23 @@ export default function MetroMap() {
         <p className="map-hint">{person.stripHint}</p>
         {lines.map(l => (
           <section key={l.id} className={`strip strip-${l.id}`} data-line={l.id} aria-label={l.name}>
-            <h3 className="strip-name"><Bullet id={l.id} /> {l.name}</h3>
-            <div className="strip-track">
+            <h3 className="strip-name">
+              <button
+                type="button"
+                className="strip-toggle"
+                aria-expanded={openLines.includes(l.id)}
+                aria-controls={`strip-${l.id}`}
+                onClick={() => toggleLine(l.id)}
+              >
+                <Bullet id={l.id} decorative />
+                <span>
+                  {l.name}
+                  <span className="strip-project">{l.stripNote || l.project}</span>
+                </span>
+                <FiChevronDown aria-hidden="true" className="strip-chevron" />
+              </button>
+            </h3>
+            <div className="strip-track" id={`strip-${l.id}`} hidden={!openLines.includes(l.id)}>
               <ol>
                 {l.stops.map(id => byId[id]).map(s => {
                   const open = s.id === selectedId;

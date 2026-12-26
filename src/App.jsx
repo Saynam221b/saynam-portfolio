@@ -13,30 +13,31 @@ const lineById = Object.fromEntries(lines.map(l => [l.id, l]));
 // Ask the map to select a station and/or pick out lines (handled in MetroMap).
 const showOnMap = detail => window.dispatchEvent(new CustomEvent('metro:show', { detail }));
 
+// The saved choice is applied to <html> by the inline script in index.html, before first paint.
+// The first render can't know it (the page is pre-rendered), so the button catches up on mount.
 function useTheme() {
-  const [theme, setTheme] = useState(() => {
-    try {
-      const saved = localStorage.getItem(THEME_KEY);
-      if (saved === 'light' || saved === 'dark') return saved;
-    } catch { /* storage blocked: follow the system */ }
-    return null;
-  });
+  const [isDark, setIsDark] = useState(false);
 
   useEffect(() => {
     const root = document.documentElement;
-    if (theme) {
-      root.setAttribute('data-theme', theme);
-      try { localStorage.setItem(THEME_KEY, theme); } catch { /* ignore */ }
-    } else {
-      root.removeAttribute('data-theme');
-    }
-  }, [theme]);
+    const system = window.matchMedia('(prefers-color-scheme: dark)');
+    const read = () => {
+      const chosen = root.getAttribute('data-theme');
+      setIsDark(chosen ? chosen === 'dark' : system.matches);
+    };
+    read();
+    system.addEventListener('change', read);
+    return () => system.removeEventListener('change', read);
+  }, []);
 
-  const isDark =
-    theme === 'dark' ||
-    (theme === null && typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  const toggle = () => {
+    const next = isDark ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem(THEME_KEY, next); } catch { /* storage blocked: this page only */ }
+    setIsDark(!isDark);
+  };
 
-  return [isDark, () => setTheme(isDark ? 'light' : 'dark')];
+  return [isDark, toggle];
 }
 
 // Copy the email address. Mail links do nothing on a computer without a mail app, so the
@@ -112,6 +113,12 @@ function Hero() {
               </a>
               <a className="pill" href={`mailto:${person.email}`} onClick={copy}>
                 <FiMail aria-hidden="true" /> Email me
+              </a>
+              <a className="pill" href={person.linkedin} target="_blank" rel="noopener noreferrer">
+                <FiLinkedin aria-hidden="true" /> LinkedIn
+              </a>
+              <a className="pill" href={person.github} target="_blank" rel="noopener noreferrer">
+                <FiGithub aria-hidden="true" /> GitHub
               </a>
               <CopyStatus state={copyState} />
             </div>
@@ -219,21 +226,9 @@ function DexFlow() {
             </a>
           </div>
         </div>
-        <figure className="dexflow-diagram" aria-label="Illustration: DexFlow turns a query into a lineage graph">
-          <svg viewBox="0 0 420 300" aria-hidden="true">
-            <path d="M60 60 H160 L220 120" className="d-track" />
-            <path d="M60 180 H160 L220 120" className="d-track" />
-            <path d="M220 120 H300 L360 180 V240" className="d-track" />
-            <circle cx="60" cy="60" r="10" className="d-stop" />
-            <circle cx="60" cy="180" r="10" className="d-stop" />
-            <circle cx="220" cy="120" r="14" className="d-interchange" />
-            <circle cx="360" cy="240" r="11" className="d-stop" />
-            <text x="44" y="36" className="d-label">orders</text>
-            <text x="44" y="216" className="d-label">customers</text>
-            <text x="236" y="98" className="d-label">WITH monthly AS (…)</text>
-            <text x="342" y="282" textAnchor="end" className="d-label">revenue_report</text>
-          </svg>
-          <figcaption className="muted small">Illustration of what DexFlow draws for a query.</figcaption>
+        <figure className="dexflow-shot">
+          <img src={project.shot.src} alt={project.shot.alt} width={project.shot.width} height={project.shot.height} loading="lazy" />
+          <figcaption className="muted small">{project.shot.caption}</figcaption>
         </figure>
       </div>
     </section>
@@ -261,7 +256,7 @@ function Index() {
           </ul>
           <div className="index-side">
             <h3>Practices</h3>
-            <ul className="plain-list">{practices.map(p => <li key={p}>{p}</li>)}</ul>
+            <ul className="plain-list is-short">{practices.map(p => <li key={p}>{p}</li>)}</ul>
             <h3>Certifications</h3>
             <ul className="plain-list">{certifications.map(c => <li key={c}>{c}</li>)}</ul>
             <h3>Education</h3>
@@ -337,6 +332,13 @@ function PhoneBar() {
   );
 }
 
+// Filled in on mount: the page is pre-rendered, and the build may be from last year.
+function Year() {
+  const [year, setYear] = useState(null);
+  useEffect(() => setYear(new Date().getFullYear()), []);
+  return year && `${year} `;
+}
+
 export default function App() {
   return (
     <>
@@ -351,7 +353,7 @@ export default function App() {
       </main>
       <footer className="site-footer">
         <div className="wrap">
-          <p>© {new Date().getFullYear()} {person.name}. Outside work I run <a href="https://d3xtrverse.com" target="_blank" rel="noopener noreferrer">d3xtrverse.com</a>, a gaming community.</p>
+          <p>© <Year />{person.name}. Outside work I run <a href="https://d3xtrverse.com" target="_blank" rel="noopener noreferrer">d3xtrverse.com</a>, a gaming community.</p>
         </div>
       </footer>
       <PhoneBar />

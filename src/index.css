@@ -1,5 +1,62 @@
 /* Metro map world: white map paper, near-black ink, one colour per line.
-   Overpass (road-signage lineage) for everything; monospace only for SQL identifiers. */
+   Overpass (road-signage lineage) for everything. */
+
+/* Stand-ins while Overpass loads: system fonts scaled to its widths and line height, so the
+   page doesn't move when it swaps in. Arial covers Windows, macOS and iOS; Roboto covers Android. */
+@font-face {
+  font-family: 'Overpass Arial';
+  src: local('Arial'), local('Liberation Sans');
+  font-weight: 100 599;
+  size-adjust: 99.9%;
+  ascent-override: 88.4%;
+  descent-override: 38.3%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Overpass Arial';
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold');
+  font-weight: 700 900;
+  size-adjust: 97.8%;
+  ascent-override: 90.3%;
+  descent-override: 39.1%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Overpass Roboto';
+  src: local('Roboto');
+  font-weight: 100 599;
+  size-adjust: 100.8%;
+  ascent-override: 87.6%;
+  descent-override: 38%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Overpass Roboto';
+  src: local('Roboto Bold'), local('Roboto-Bold');
+  font-weight: 700 900;
+  size-adjust: 104.2%;
+  ascent-override: 84.8%;
+  descent-override: 36.8%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Overpass Arial';
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold');
+  font-weight: 600 699;
+  size-adjust: 96.2%;
+  ascent-override: 91.8%;
+  descent-override: 39.8%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Overpass Roboto';
+  src: local('Roboto Bold'), local('Roboto-Bold');
+  font-weight: 600 699;
+  size-adjust: 102.5%;
+  ascent-override: 86.2%;
+  descent-override: 37.4%;
+  line-gap-override: 0%;
+}
 
 :root {
   --paper: #ffffff;
@@ -18,8 +75,7 @@
   --board-ink: #ffffff;
   --board-edge: transparent;
 
-  --font: 'Overpass Variable', 'Overpass', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --font: 'Overpass Variable', 'Overpass', 'Overpass Arial', 'Overpass Roboto', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   --wrap: 1200px;
   --gutter: clamp(1rem, 4vw, 2.5rem);
@@ -190,8 +246,14 @@ a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 2px
 }
 .theme-toggle:hover { border-color: var(--ink); }
 
+/* Phones: the name scrolls away and the section links stay, on a row of their own */
 @media (max-width: 720px) {
-  .site-header nav { display: none; }
+  html { scroll-padding-top: 3.75rem; }
+  .site-header { top: -3.75rem; }
+  .header-inner { flex-wrap: wrap; gap: 0; }
+  .brand { display: flex; align-items: center; min-height: 3.75rem; }
+  .site-header nav { order: 1; width: 100%; justify-content: space-between; gap: 0; }
+  .site-header nav a { display: flex; align-items: center; min-height: 2.75rem; }
 }
 
 /* ---- Hero ----------------------------------------------------------- */
@@ -264,11 +326,12 @@ a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 2px
 
 @media (max-width: 760px) {
   .hero-top { grid-template-columns: 1fr; }
-  .hero-photo { order: -1; max-width: 17rem; margin-bottom: -2.5rem; }
+  .hero-photo { order: -1; max-width: 13.5rem; margin-bottom: -2.5rem; }
 }
 
 @media (max-width: 560px) {
-  .hero-actions .pill { flex: 1 1 auto; justify-content: center; }
+  .hero-actions { gap: 0.5rem; }
+  .hero-actions .pill { flex: 1 1 auto; justify-content: center; gap: 0.4rem; padding-inline: 0.75rem; font-size: 0.95rem; }
   .hero-facts { flex-direction: column; }
 }
 
@@ -554,23 +617,19 @@ a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 2px
 
 @media (max-width: 860px) {
   .network, .network-side { display: none; }
-  .strips { display: grid; gap: 2rem; }
+  .strips { display: block; }
+  .strips .map-hint { margin-bottom: 0.75rem; }
 }
 
-.strip-name {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  font-size: 1.15rem;
-  font-weight: 800;
-  margin-bottom: 0.5rem;
-}
+.strip { border-top: 1px solid var(--rule); }
+.strip:last-child { border-bottom: 1px solid var(--rule); }
+.strip-name { font-size: 1.15rem; }
 
 .strip ol { list-style: none; padding: 0; }
 
 .strip li { position: relative; padding-left: 2.6rem; }
 
-.strip-track { position: relative; }
+.strip-track { position: relative; padding-bottom: 0.75rem; }
 
 .strip-train {
   position: absolute;
@@ -670,6 +729,18 @@ a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 2px
   text-align: left;
   cursor: pointer;
 }
+.strip .strip-toggle {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0 0.65rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+.strip-project { display: block; font-size: 0.9rem; font-weight: 500; color: var(--muted); }
+.strip-chevron { transition: transform 0.2s var(--ease); }
+.strip-toggle[aria-expanded='true'] .strip-chevron { transform: rotate(180deg); }
 .strip-stop-name { display: inline-flex; align-items: center; gap: 0.5rem; }
 .strip button[aria-expanded='true'] .strip-stop-name { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.2em; }
 .change-for { display: inline-flex; gap: 0.2rem; }
@@ -842,21 +913,8 @@ a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 2px
 .dexflow-summary { font-size: clamp(1.2rem, 2.2vw, 1.5rem); font-weight: 600; line-height: 1.35; margin-bottom: 1.25rem; max-width: 34ch; }
 .dexflow-copy ul { margin-bottom: 1rem; max-width: 60ch; }
 
-.dexflow-diagram { position: relative; }
-.dexflow-diagram svg { display: block; width: 100%; height: auto; }
-.d-track { fill: none; stroke: var(--line-d); stroke-width: 12; stroke-linecap: round; stroke-linejoin: round; }
-.d-stop { fill: var(--paper); stroke: var(--line-d); stroke-width: 5; }
-.d-interchange { fill: var(--paper); stroke: var(--ink); stroke-width: 6; }
-.d-label {
-  font-family: var(--mono);
-  font-size: 15px;
-  fill: var(--ink);
-  stroke: var(--paper);
-  stroke-width: 6px;
-  stroke-linejoin: round;
-  paint-order: stroke;
-}
-.dexflow-diagram figcaption { margin-top: 0.75rem; }
+.dexflow-shot img { display: block; width: 100%; height: auto; border: 3px solid var(--ink); border-radius: 10px; }
+.dexflow-shot figcaption { margin-top: 0.75rem; }
 
 @media (max-width: 800px) {
   .dexflow { grid-template-columns: 1fr; }
@@ -904,6 +962,14 @@ a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 2px
 
 @media (max-width: 800px) {
   .index-grid { grid-template-columns: 1fr; }
+}
+
+/* Phones: tighter sections, and the short side lists run on as text */
+@media (max-width: 560px) {
+  .section { padding-block: 2.75rem; }
+  .index-side .plain-list.is-short { display: block; padding: 0; list-style: none; }
+  .plain-list.is-short li { display: inline; }
+  .plain-list.is-short li:not(:last-child)::after { content: ', '; }
 }
 
 /* Contact */
